@@ -1,0 +1,48 @@
+/* Top bar */
+.topbar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: clamp(12px, 3vw, 16px) clamp(14px, 4vw, 20px) clamp(10px, 2vw, 12px);
+  flex-shrink: 0;
+}
+.topbar h1{
+  font-size: clamp(18px, 3vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.title{
+  font-size: clamp(16px, 3vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+span{
+  font-size: clamp(12px, 2.5vw, 14px);
+  color: var(--color-gray);
+}
+
+.topbar a i{
+    font-size: clamp(18px, 3vw, 22px);
+    color: var(--color-gree);
+}
+.icon-btn{
+  background: transparent;
+  border: none;
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background .15s ease;
+}
+.icon-btn:hover{ 
+  background: var(--color-gray-transp); 
+}
+.icon-btn:active{ 
+  background: color-mix(in srgb, var(--color-gray-transp) 60%, var(--color-white) 40%); 
+}

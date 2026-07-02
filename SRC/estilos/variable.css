@@ -10,6 +10,13 @@
     --color-green-select: #274418;
     --font-principal: "Poppins", sans-serif;
     --header-height: 70px;
-   --altura-menu-inferior: 0px
+    --altura-menu-inferior: 0px;
+    --field-bg: color-mix(in srgb, var(--color-escuro-n) 82%, var(--color-gray) 18%);
+    --text-faint: color-mix(in srgb, var(--color-gray) 65%, transparent 35%);
+    --divider: var(--color-gray-transp);
+    --accent-shadow: rgba(93, 212, 40, 0.18);
+    --accent-shadow-strong: rgba(93, 212, 40, 0.55);
+    --radius-lg: 28px;
+    --radius-md: 18px;
 }
 

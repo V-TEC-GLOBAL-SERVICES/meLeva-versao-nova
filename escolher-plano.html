@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://a.basemaps.cartocdn.com">
+    <link rel="preconnect" href="https://b.basemaps.cartocdn.com">
+    <link rel="stylesheet" href="SRC/estilos/escolher-plano/escolher-plano.css">
+    <link rel="stylesheet" href="SRC/estilos/import.css">
+    <title>Escolher plano</title>
+</head>
+<body>
+    <main class="container">
+
+        <!-- Top bar -->
+        <section class="topbar">
+            <a href="solicitar-v.html" class="icon-btn" id="back-btn" aria-label="Voltar">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <div>
+                <h1 class="title">Escolher plano</h1>
+                <span>Escolha a opção que mais se adapta a si.</span>
+            </div>
+
+            <a href="#" class="botao-ajuda" aria-label="Página de ajuda">
+                <i class="fa-solid fa-circle-question"></i>
+            </a>
+        </section>
+
+        <!-- Map -->
+        <section class="map-wrap">
+            <div id="map"></div>
+        </section>
+
+        <h2>Escolha o seu plano</h2>
+            <div class="card-itens">
+                <div class="card-item">
+                    <i class="fa-solid fa-graduation-cap icon"></i>
+                    <div class="card-info">
+                        <h3>meLeva Estudante</h3>
+                        <span>Exclusivo para estudantes</span>
+                        <div class="type-viagem">
+                            <i class="fa-solid fa-users icon-2"></i>
+                            <span>Viagem partilhada</span>
+                        </div>
+                    </div>
+                    <div class="card-price">
+                        <span>2.500 Kz</span>
+                        <i class="fa-solid fa-circle-check icon-1"></i>
+                    </div>
+                </div>
+
+                <div class="card-item">
+                    <i class="fa-solid fa-leaf icon"></i>
+                    <div class="card-info">
+                        <h3>meLeva Econômico</h3>
+                        <span>Melhor custo-benefício</span>
+                        <div class="type-viagem">
+                            <i class="fa-solid fa-users icon-2"></i>
+                            <span>Viagem partilhada</span>
+                        </div>
+                    </div>
+                    <div class="card-price">
+                        <span>1.500 Kz</span>
+                        <i class="fa-solid fa-circle-check icon-1"></i>
+                    </div>
+                </div>
+
+                <div class="card-item">
+                    <i class="fa-solid fa-car icon"></i>
+                    <div class="card-info">
+                        <h3>meLeva Conforto</h3>
+                        <span>Mais conforto e comodidade</span>
+                        <div class="type-viagem">
+                            <i class="fa-solid fa-user icon-2"></i>
+                            <span>Viagem privada</span>
+                        </div>
+                    </div>
+                    <div class="card-price">
+                        <span>5.500 Kz</span>
+                        <i class="fa-solid fa-circle-check icon-1"></i>
+                    </div>
+                </div>
+
+                <div class="barra-pagamento">
+                    <div class="info">
+                        <i class="fa-solid fa-wallet b-icon"></i>
+                        <div class="pagamento-info">
+                            <h3>Método de pagamento</h3>
+                            <span>Dinheiro</span>
+                        </div>
+                    </div>
+                    
+                    <button class="alterar">
+                        <span class="seta-pagamento">Alterar</span>
+                        <i class="fa-solid fa-chevron-right seta-pagamento"></i>
+                    </button>
+                </div>
+        
+                <button class="confirma-btn" id="confirmac-btn">
+                    <span>Confirmar pedido</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#0b0d10" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </div>
+        
+
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="SRC/scripts/script-solicitar/script.js"></script>
+    <script src="SRC/scripts/script-solicitar/maps.js"></script>
+</body>
+</html>

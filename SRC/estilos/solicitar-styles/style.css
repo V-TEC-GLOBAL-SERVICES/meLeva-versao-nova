@@ -1,20 +1,8 @@
-:root{
-  --field-bg: color-mix(in srgb, var(--color-escuro-n) 82%, var(--color-gray) 18%);
-  --text-faint: color-mix(in srgb, var(--color-gray) 65%, transparent 35%);
-  --divider: var(--color-gray-transp);
-  --accent-shadow: rgba(93, 212, 40, 0.18);
-  --accent-shadow-strong: rgba(93, 212, 40, 0.55);
-  --radius-lg: 28px;
-  --radius-md: 18px;
-}
-
-
-
 html, body{
   background: var(--color-escuro);
   color: var(--color-white);
   font-family: var(--font-principal), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  height: 100%;
+  min-height: 100%;
   overflow: hidden;
 }
 
@@ -22,44 +10,11 @@ html, body{
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   background: var(--color-escuro);
   position: relative;
-}
-
-/* Top bar */
-.topbar{
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: clamp(12px, 3vw, 16px) clamp(14px, 4vw, 20px) clamp(10px, 2vw, 12px);
-  flex-shrink: 0;
-}
-.topbar h1{
-  font-size: clamp(18px, 3vw, 22px);
-  font-weight: 600;
-  letter-spacing: -0.2px;
-}
-.icon-btn{
-  background: transparent;
-  border: none;
-  color: var(--color-white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  cursor: pointer;
-  border-radius: 50%;
-  transition: background .15s ease;
-}
-.icon-btn:hover{ 
-  background: var(--color-gray-transp); 
-}
-.icon-btn:active{ 
-  background: color-mix(in srgb, var(--color-gray-transp) 60%, var(--color-white) 40%); 
 }
 
 /* Map */

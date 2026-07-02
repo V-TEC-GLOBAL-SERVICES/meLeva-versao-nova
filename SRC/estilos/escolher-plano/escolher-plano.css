@@ -1,0 +1,423 @@
+html, body{
+  background: var(--color-escuro);
+  color: var(--color-white);
+  font-family: var(--font-principal), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100%;
+}
+
+
+.container{
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-escuro);
+  position: relative;
+  padding-bottom: clamp(16px, 4vw, 24px);
+}
+
+/* Top bar */
+.topbar{
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 3vw, 14px);
+  padding: clamp(12px, 4vw, 18px) clamp(12px, 4vw, 20px) clamp(8px, 2vw, 12px);
+}
+
+.topbar > div{
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar .title{
+  font-size: clamp(18px, 5vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.topbar span{
+  font-size: clamp(11.5px, 3vw, 13px);
+  color: var(--color-gray);
+  display: block;
+  margin-top: 2px;
+}
+
+.icon-btn{
+  background: transparent;
+  border: none;
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background .15s ease;
+  text-decoration: none;
+}
+.icon-btn:hover{ background: var(--color-gray-transp); }
+
+.botao-ajuda{
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--color-green-cl);
+  color: var(--color-green-cl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+/* Map */
+.map-wrap{
+  position: relative;
+  margin: 0 clamp(10px, 3vw, 16px);
+  height: clamp(200px, 38vh, 340px);
+  border-radius: 20px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+#map{
+  width: 100%;
+  height: 100%;
+  background: var(--color-escuro);
+}
+
+.rota-info{
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 500;
+  pointer-events: none;
+}
+
+.rota-pill{
+  background: color-mix(in srgb, var(--color-escuro-n) 92%, transparent 8%);
+  border: 1px solid var(--color-gray-transp);
+  border-radius: 14px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 48%;
+  backdrop-filter: blur(6px);
+}
+
+.destino-pill{ align-items: flex-end; text-align: right; }
+
+.rota-label{
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-green-cl);
+}
+.rota-valor{
+  font-size: clamp(12px, 3vw, 13.5px);
+  color: var(--color-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+/* Trip stats */
+.trip-stats{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-escuro-n);
+  border-radius: 14px;
+  margin: clamp(10px, 3vw, 14px) clamp(10px, 3vw, 16px) 0;
+  padding: clamp(10px, 3vw, 14px);
+  position: relative;
+  gap: 6px;
+}
+.stat{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+.stat-icon{
+  color: var(--color-green-cl);
+  font-size: clamp(14px, 3vw, 16px);
+  flex-shrink: 0;
+}
+.stat-text{
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.stat-label{
+  font-size: clamp(10px, 2.5vw, 11.5px);
+  color: var(--color-gray);
+  white-space: nowrap;
+}
+.stat-value{
+  font-size: clamp(12.5px, 3vw, 14.5px);
+  font-weight: 600;
+  color: var(--color-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.info-icon{
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  color: var(--color-gray);
+  font-size: 13px;
+}
+
+h2{
+    font-size: clamp(14px, 3.5vw, 16px);
+    font-weight: 500;
+    padding: clamp(10px, 3vw, 14px) clamp(10px, 3vw, 16px) 0;
+}
+
+.card-itens{
+    display: flex;
+    flex-direction: column;
+    gap: clamp(8px, 2vw, 12px);
+    padding: clamp(8px, 3vw, 12px);
+}
+
+.card-item{
+    background: var(--color-escuro-n);
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 3vw, 14px);
+    padding: clamp(10px, 3vw, 14px);
+    margin: 0;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: border-color .2s ease, background .2s ease;
+}
+
+.card-item.selecionado{
+    border-color: var(--color-green-cl);
+    background: var(--color-green-select);
+}
+
+.card-item .icon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: clamp(30px, 8vw, 38px);
+    flex-shrink: 0;
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
+    color: var(--color-green-cl);
+}
+
+.card-info{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    flex: 1;
+    min-width: 0;
+}
+
+.card-info h3{
+    font-size: clamp(14px, 3.5vw, 16px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.card-info span{
+    font-size: clamp(11px, 2.8vw, 12px);
+    color: var(--color-green);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-item .icon-2{
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    color: var(--color-gray);
+    flex-shrink: 0;
+}
+
+.card-item .type-viagem{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.card-item .type-viagem span{
+    font-size: clamp(10.5px, 2.6vw, 12px);
+    color: var(--color-gray);
+}
+
+.card-price{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.card-price span{
+    font-size: clamp(13px, 3.2vw, 15px);
+    font-weight: 600;
+    color: var(--color-green-cl);
+    white-space: nowrap;
+}
+
+.card-price .icon-1{
+    display: flex;
+    align-items: center;
+    font-size: clamp(1rem, 3vw, 1.1rem);
+    color: var(--color-gray-transp);
+}
+
+.card-item.selecionado .icon-1{
+    color: var(--color-green-cl);
+}
+
+.barra-pagamento{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: clamp(6px, 2vw, 10px) clamp(8px, 3vw, 12px) 0;
+    padding: clamp(10px, 3vw, 14px);
+    background: var(--color-escuro-n);
+    border-radius: 14px;
+}
+
+.barra-pagamento .info{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.pagamento-info{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.pagamento-info h3{
+    font-size: clamp(12.5px, 3vw, 14px);
+    font-weight: 500;
+}
+
+.pagamento-info span{
+    font-size: clamp(11px, 2.8vw, 12px);
+    color: var(--color-gray);
+}
+.b-icon{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--color-green-select);
+    color: var(--color-green-cl);
+}
+
+.alterar{
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.alterar .seta-pagamento{
+    font-size: 12px;
+    color: var(--color-green-cl);
+}
+
+.confirma-btn{
+  display: flex;
+  width: calc(100% - clamp(16px, 6vw, 24px));
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: clamp(14px, 3vw, 18px) auto 0;
+  background: linear-gradient(90deg, var(--color-green-claro), var(--color-green-cl));
+  border: none;
+  border-radius: 30px;
+  padding: clamp(14px, 3.5vw, 17px) 0;
+  font-size: clamp(14.5px, 3.5vw, 16.5px);
+  font-weight: 700;
+  color: var(--color-escuro);
+  cursor: pointer;
+}
+
+@media (min-width: 375px) {
+  .rota-valor{ max-width: 160px; }
+}
+
+@media (min-width: 500px) {
+  .container{ 
+    max-width: 560px; 
+}
+  .map-wrap{ 
+    height: clamp(240px, 40vh, 360px); 
+}
+  h2{ 
+    font-size: 17px; 
+}
+}
+
+@media (min-width: 768px) {
+  .container{ 
+    max-width: 768px; 
+}
+  .map-wrap{ 
+    height: clamp(280px, 42vh, 400px); 
+    margin: 0 20px; 
+}
+  .topbar{ 
+    padding: 20px 22px 14px; 
+}
+  .topbar .title{ 
+    font-size: 24px; 
+}
+  h2{ 
+    font-size: 18px; 
+    padding: 16px 20px 0; 
+}
+  .card-itens{ 
+    padding: 12px 16px; 
+    gap: 14px; 
+}
+  .card-item{ 
+    padding: 16px; 
+}
+  .card-info h3{ 
+    font-size: 17px; 
+}
+  .barra-pagamento{ 
+    margin: 10px 16px 0; 
+    padding: 16px; 
+}
+  .confirma-btn{ 
+    font-size: 17.5px; 
+    padding: 18px 0; 
+}
+}
