@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://a.basemaps.cartocdn.com">
+    <link rel="preconnect" href="https://b.basemaps.cartocdn.com">
+    <link rel="stylesheet" href="SRC/estilos/procurando-motorista/procurando-motorista.css">
+    <link rel="stylesheet" href="SRC/estilos/import.css">
+    <title>Procurando motoristas</title>
+</head>
+<body>
+    <main class="container">
+        <!-- Top bar -->
+        <section class="topbar">
+            <a href="escolher-plano.html" class="icon-btn" id="back-btn" aria-label="Voltar">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div>
+                <h1 class="title">Procurando motorista</h1>
+                <span>Estamos a procurar o motorista mais próximo de si.</span>
+            </div>
+        </section>
+
+
+        <!-- Map -->
+        <section class="map-wrap">
+            <div id="map"></div>
+
+            <div class="rota-info">
+                <div class="rota-pill partida-pill">
+                    <span class="rota-label">Partida</span>
+                    <span class="rota-valor" id="plano-origin-value">A minha localização</span>
+                </div>
+                <div class="rota-pill destino-pill">
+                    <span class="rota-label">Destino</span>
+                    <span class="rota-valor" id="plano-dest-value">Shopping Fortaleza</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Radar de busca -->
+        <div class="radar-wrap">
+            <div class="radar-ring"></div>
+            <div class="radar-ring"></div>
+            <div class="radar-ring"></div>
+            <div class="radar-core">
+                <i class="fa-solid fa-car"></i>
+            </div>
+            <div class="radar-dot"></div>
+        </div>
+
+        <h2 class="status-title">Procurando motorista...</h2>
+        <p class="status-subtitle">Aguarde um momento, já encontramos motoristas perto de si.</p>
+
+        <div class="drivers-pill">
+            <span class="dot"></span>
+            <span id="drivers-count-text">3 motoristas encontrados perto de si</span>
+        </div>
+
+        <!-- Grid de informações -->
+        <div class="info-grid">
+            <div class="info-item">
+                <i class="fa-solid fa-location-dot info-icon-wrap"></i>
+                <div class="info-text">
+                    <span class="info-label">Destino</span>
+                    <span class="info-value" id="info-destino">Shopping Fortaleza</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-regular fa-clock info-icon-wrap"></i>
+                <div class="info-text">
+                    <span class="info-label">Tempo estimado</span>
+                    <span class="info-value" id="info-tempo">12 min</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-wallet info-icon-wrap"></i>
+                <div class="info-text">
+                    <span class="info-label">Valor estimado</span>
+                    <span class="info-value" id="info-valor">2.800 Kz</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-graduation-cap info-icon-wrap"></i>
+                <div class="info-text">
+                    <span class="info-label">Plano</span>
+                    <span class="info-value" id="info-plano">meLeva Estudante</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-users info-icon-wrap"></i>
+                <div class="info-text">
+                    <span class="info-label">Viagem</span>
+                    <span class="info-value">Partilhada</span>
+                </div>
+            </div>
+            <div class="info-item">
+                <i class="fa-solid fa-percent info-icon-wrap"></i>
+                <div class="info-text">
+                    <span class="info-label">Desconto</span>
+                    <span class="info-value destaque">15% OFF</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="cancelar-btn" id="cancelar-btn">
+            <i class="fa-solid fa-xmark"></i>
+            <span>Cancelar pedido</span>
+        </button>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="SRC/scripts/procurando-motorista/procurando-motorista.js"></script>
+</body>
+</html>

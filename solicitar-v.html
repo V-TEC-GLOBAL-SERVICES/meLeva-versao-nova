@@ -10,7 +10,6 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <link rel="stylesheet" href="./SRC/estilos/solicitar-styles/style.css">
 <link rel="stylesheet" href="SRC/estilos/import.css">
-<link rel="stylesheet" href="SRC/estilos/maps.css">
 <title>Solicitar viagem</title>
 </head>
 <body>
@@ -60,18 +59,18 @@
         </ul>
     </div>
 </nav>
-<div class="container">
+<main class="container">
 
   <!-- Top bar -->
-  <div class="topbar">
+  <section class="topbar">
     <a href="home.html" class="icon-btn" id="back-btn" aria-label="Voltar">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
     <h1>Solicitar viagem</h1>
-  </div>
+  </section>
 
   <!-- Map -->
-  <div class="map-wrap">
+  <section class="map-wrap">
     <div id="map"></div>
 
     <button class="locate-pill" id="use-current-location">
@@ -84,10 +83,10 @@
     <button class="locate-fab" id="recenter-btn" aria-label="Centralizar mapa">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#37e85b" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#37e85b" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
-  </div>
+  </section>
 
   <!-- Bottom sheet -->
-  <div class="sheet">
+  <section class="sheet">
     <div class="grabber"></div>
 
     <div class="field-group">
@@ -188,8 +187,8 @@
       <span>Confirmar destino</span>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#0b0d10" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
-  </div>
-</div>
+  </section>
+</main>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="SRC/scripts/script-solicitar/script.js"></script>

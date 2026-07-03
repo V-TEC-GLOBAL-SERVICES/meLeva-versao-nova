@@ -32,11 +32,48 @@
         <!-- Map -->
         <section class="map-wrap">
             <div id="map"></div>
+
+            <div class="rota-info">
+                <div class="rota-pill partida-pill">
+                    <span class="rota-label">Partida</span>
+                    <span class="rota-valor" id="plano-origin-value">A minha localização</span>
+                </div>
+                <div class="rota-pill destino-pill">
+                    <span class="rota-label">Destino</span>
+                    <span class="rota-valor" id="plano-dest-value">Shopping Fortaleza</span>
+                </div>
+            </div>
         </section>
+
+        <!-- Trip stats -->
+        <div class="trip-stats">
+            <div class="stat">
+                <i class="fa-solid fa-route stat-icon"></i>
+                <div class="stat-text">
+                    <span class="stat-label">Distância</span>
+                    <span class="stat-value" id="stat-distance">4,2 km</span>
+                </div>
+            </div>
+            <div class="stat">
+                <i class="fa-regular fa-clock stat-icon"></i>
+                <div class="stat-text">
+                    <span class="stat-label">Tempo estimado</span>
+                    <span class="stat-value" id="stat-time">12 min</span>
+                </div>
+            </div>
+            <div class="stat">
+                <i class="fa-solid fa-wallet stat-icon"></i>
+                <div class="stat-text">
+                    <span class="stat-label">Preço estimado</span>
+                    <span class="stat-value" id="stat-price">A partir de 2.800 Kz</span>
+                </div>
+            </div>
+            <i class="fa-regular fa-circle-question info-icon"></i>
+        </div>
 
         <h2>Escolha o seu plano</h2>
             <div class="card-itens">
-                <div class="card-item">
+                <div class="card-item selecionado">
                     <i class="fa-solid fa-graduation-cap icon"></i>
                     <div class="card-info">
                         <h3>meLeva Estudante</h3>
@@ -84,28 +121,26 @@
                     </div>
                 </div>
 
-                <div class="barra-pagamento">
-                    <div class="info">
-                        <i class="fa-solid fa-wallet b-icon"></i>
-                        <div class="pagamento-info">
-                            <h3>Método de pagamento</h3>
-                            <span>Dinheiro</span>
-                        </div>
+            </div>
+            <div class="barra-pagamento">
+                <div class="info">
+                    <i class="fa-solid fa-wallet b-icon"></i>
+                    <div class="pagamento-info">
+                        <h3>Método de pagamento</h3>
+                        <span>Dinheiro</span>
                     </div>
-                    
-                    <button class="alterar">
-                        <span class="seta-pagamento">Alterar</span>
-                        <i class="fa-solid fa-chevron-right seta-pagamento"></i>
-                    </button>
                 </div>
-        
-                <button class="confirma-btn" id="confirmac-btn">
-                    <span>Confirmar pedido</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#0b0d10" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                
+                <button class="alterar">
+                    <span class="seta-pagamento">Alterar</span>
+                    <i class="fa-solid fa-chevron-right seta-pagamento"></i>
                 </button>
             </div>
-        
-
+    
+            <button class="confirma-btn" id="confirmac-btn">
+                <span>Confirmar pedido</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#0b0d10" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
     </main>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>

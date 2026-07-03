@@ -112,6 +112,7 @@ html, body{
   gap: 2px;
   max-width: 48%;
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .destino-pill{ align-items: flex-end; text-align: right; }
@@ -362,10 +363,13 @@ h2{
   border: none;
   border-radius: 30px;
   padding: clamp(14px, 3.5vw, 17px) 0;
-  font-size: clamp(14.5px, 3.5vw, 16.5px);
-  font-weight: 700;
-  color: var(--color-escuro);
   cursor: pointer;
+}
+
+.confirma-btn span{
+  font-size: clamp(15px, 3.5vw, 17px);
+  font-weight: 600;
+  color: var(--color-escuro);
 }
 
 @media (min-width: 375px) {

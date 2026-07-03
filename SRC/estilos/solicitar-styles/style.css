@@ -48,6 +48,7 @@ html, body{
   text-align: left;
   cursor: pointer;
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 .locate-pill .dot-icon{ 
   flex-shrink: 0; 
@@ -118,8 +119,13 @@ html, body{
   border-radius: 50%;
   flex-shrink: 0;
 }
-.dot-filled{ background: var(--color-green-cl); }
-.dot-outline{ border: 2px solid var(--color-green-cl); background: transparent; }
+.dot-filled{ 
+  background: var(--color-green-cl); 
+}
+.dot-outline{ 
+  border: 2px solid var(--color-green-cl); 
+  background: transparent; 
+}
 
 .field-text{
   flex: 1;
@@ -149,7 +155,10 @@ html, body{
   color: var(--color-gray);
   font-weight: 400;
 }
-.field-icon{ flex-shrink: 0; display: flex; }
+.field-icon{ 
+  flex-shrink: 0; 
+  display: flex; 
+}
 
 .field-divider{
   display: flex;
@@ -200,8 +209,12 @@ html, body{
   border-bottom: 1px solid var(--divider);
   transition: background .15s ease;
 }
-.recent-item:last-child{ border-bottom: none; }
-.recent-item:hover, .recent-item:active{ background: var(--color-gray-transp); }
+.recent-item:last-child{ 
+  border-bottom: none; 
+}
+.recent-item:hover, .recent-item:active{ 
+  background: var(--color-gray-transp); 
+}
 
 .recent-icon{
   width: 34px;
@@ -229,7 +242,10 @@ html, body{
   font-size: 13px;
   color: var(--color-gray);
 }
-.star{ flex-shrink: 0; display: flex; }
+.star{ 
+  flex-shrink: 0; 
+  display: flex; 
+}
 
 .trip-stats{
   display: none;
@@ -241,7 +257,9 @@ html, body{
   margin-top: 16px;
   position: relative;
 }
-.trip-stats.visible{ display: flex; }
+.trip-stats.visible{ 
+  display: flex; 
+}
 .stat{
   display: flex;
   align-items: center;
@@ -287,8 +305,18 @@ html, body{
   color: var(--color-escuro);
   cursor: pointer;
 }
-.confirm-btn.visible{ display: flex; }
-.confirm-btn:active{ filter: brightness(0.95); }
+
+.confirm-btn span{
+  font-size: clamp(15px, 2.5vw, 16.5px);
+  font-weight: 700;
+  color: var(--color-escuro);
+}
+.confirm-btn.visible{ 
+  display: flex; 
+}
+.confirm-btn:active{ 
+  filter: brightness(0.95); 
+}
 
 /* Leaflet overrides para tema escuro */
 .leaflet-control-attribution{
@@ -296,8 +324,12 @@ html, body{
   color: var(--color-gray) !important;
   font-size: 9px !important;
 }
-.leaflet-control-attribution a{ color: var(--color-gray) !important; }
-.leaflet-control-zoom{ display: none; }
+.leaflet-control-attribution a{ 
+  color: var(--color-gray) !important; 
+}
+.leaflet-control-zoom{ 
+  display: none; 
+}
 
 @media (min-width: 500px) {
   .container{ 
