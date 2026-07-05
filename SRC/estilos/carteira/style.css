@@ -1,0 +1,342 @@
+.container{
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(var(--header-height) + clamp(10px, 3vw, 16px)) clamp(10px, 3vw, 16px) calc(var(--altura-menu-inferior) + clamp(100px, 24vw, 130px));
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 3.5vw, 18px);
+  background: var(--color-escuro);
+}
+
+/* ===== Cartão da carteira (frente/verso) ===== */
+.cartao-carteira-wrap{
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  perspective: 1400px;
+}
+
+.cartao-carteira{
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.7 / 1;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform .6s cubic-bezier(.4, .2, .2, 1);
+}
+
+.cartao-carteira.virado{
+  transform: rotateY(180deg);
+}
+
+.cartao-face{
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 14px;
+  padding: clamp(14px, 4vw, 20px);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, var(--color-green), var(--color-green-cl));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+  overflow: hidden;
+}
+
+.cartao-face::after{
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -25%;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-escuro) 25%, transparent);
+  filter: blur(6px);
+  pointer-events: none;
+}
+
+.cartao-verso{
+  transform: rotateY(180deg);
+}
+
+/* Frente */
+.cartao-topo{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.cartao-label{
+  font-size: clamp(11.5px, 2.7vw, 13px);
+  color: color-mix(in srgb, var(--color-white) 82%, transparent);
+  font-weight: 600;
+}
+.cartao-icone{
+  color: var(--color-escuro);
+  font-size: clamp(15px, 3.3vw, 18px);
+}
+
+.cartao-saldo{
+  font-size: clamp(22px, 6.5vw, 30px);
+  font-weight: 700;
+  color: var(--color-white);
+  margin: clamp(6px, 2vw, 10px) 0;
+  position: relative;
+  z-index: 1;
+}
+
+.cartao-numero{
+  font-size: clamp(13px, 3.3vw, 16px);
+  letter-spacing: 1.5px;
+  color: var(--color-white);
+  font-weight: 600;
+  cursor: pointer;
+  width: fit-content;
+  position: relative;
+  z-index: 1;
+  padding: 2px 4px;
+  margin: 0 -4px;
+  border-radius: 6px;
+  transition: background .15s ease;
+}
+.cartao-numero:hover{
+  background: color-mix(in srgb, var(--color-escuro) 15%, transparent);
+}
+
+.cartao-rodape{
+  margin-top: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+.cartao-titular{
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.cartao-titular-label{
+  font-size: 10px;
+  color: color-mix(in srgb, var(--color-white) 78%, transparent);
+}
+.cartao-titular-nome{
+  font-size: clamp(12.5px, 2.9vw, 14px);
+  font-weight: 700;
+  color: var(--color-white);
+}
+.cartao-dica-flip{
+  color: color-mix(in srgb, var(--color-white) 75%, transparent);
+  font-size: clamp(13px, 3vw, 15px);
+}
+
+/* Verso */
+.cartao-tarja{
+  align-self: stretch;
+  margin: calc(-1 * clamp(14px, 4vw, 20px)) calc(-1 * clamp(14px, 4vw, 20px)) clamp(12px, 3vw, 16px);
+  height: clamp(30px, 8vw, 38px);
+  background: color-mix(in srgb, var(--color-escuro) 70%, transparent);
+}
+
+.cartao-verso-linha{
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: clamp(8px, 2.2vw, 12px);
+  position: relative;
+  z-index: 1;
+}
+.cartao-verso-linha-dupla{
+  display: flex;
+  gap: clamp(16px, 4vw, 24px);
+  position: relative;
+  z-index: 1;
+}
+.cartao-verso-label{
+  font-size: 10px;
+  color: color-mix(in srgb, var(--color-white) 78%, transparent);
+}
+.cartao-verso-valor{
+  font-size: clamp(12.5px, 2.9vw, 14.5px);
+  font-weight: 700;
+  color: var(--color-white);
+  letter-spacing: .5px;
+}
+.cartao-verso-ativo{
+  color: var(--color-escuro);
+}
+
+.cartao-verso-voltar{
+  margin-top: auto;
+  align-self: center;
+  font-size: 11px;
+  color: color-mix(in srgb, var(--color-white) 70%, transparent);
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Ações rápidas ===== */
+.acoes-carteira{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(8px, 2.5vw, 12px);
+}
+.acao-carteira{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--field-bg);
+  border: 1px solid var(--divider);
+  border-radius: 14px;
+  padding: clamp(12px, 3vw, 15px) clamp(6px, 2vw, 10px);
+  color: var(--color-white);
+  font-family: var(--font-principal), sans-serif;
+  font-size: clamp(11.5px, 2.7vw, 13px);
+  font-weight: 600;
+  cursor: pointer;
+}
+.acao-carteira i{
+  color: var(--color-green-cl);
+  font-size: clamp(15px, 3.5vw, 18px);
+}
+
+/* ===== Título de secção ===== */
+.titulo-secao{
+  font-size: clamp(14px, 3.3vw, 16px);
+  font-weight: 600;
+  color: var(--color-white);
+  margin-top: clamp(4px, 1vw, 6px);
+}
+
+/* ===== Abas de filtro das transações ===== */
+.abas-transacoes{
+  display: flex;
+  gap: clamp(6px, 2vw, 10px);
+}
+.aba-transacao{
+  flex: 1;
+  background: var(--field-bg);
+  border: 1px solid var(--divider);
+  border-radius: 30px;
+  padding: clamp(8px, 2.5vw, 10px) 0;
+  font-family: var(--font-principal), sans-serif;
+  font-size: clamp(12px, 2.8vw, 13.5px);
+  font-weight: 600;
+  color: var(--color-gray);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.aba-transacao.ativa{
+  background: var(--color-green-select);
+  border-color: var(--color-green-cl);
+  color: var(--color-green-cl);
+}
+
+/* ===== Lista de transações ===== */
+.lista-transacoes{
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 2.5vw, 12px);
+}
+
+.transacao-item{
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 3vw, 14px);
+  background: var(--field-bg);
+  border-radius: 14px;
+  padding: clamp(12px, 3vw, 15px);
+}
+
+.transacao-icone{
+  flex-shrink: 0;
+  width: clamp(36px, 8.5vw, 44px);
+  height: clamp(36px, 8.5vw, 44px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(14px, 3.2vw, 16px);
+}
+.icone-saida{
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+.icone-entrada{
+  background: var(--color-green-select);
+  color: var(--color-green-cl);
+}
+
+.transacao-info{
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.transacao-titulo{
+  font-size: clamp(12.5px, 2.9vw, 14px);
+  font-weight: 600;
+  color: var(--color-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.transacao-data{
+  font-size: clamp(11px, 2.5vw, 12px);
+  color: var(--color-gray);
+}
+
+.transacao-valor{
+  flex-shrink: 0;
+  font-size: clamp(12.5px, 2.9vw, 14.5px);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.valor-saida{ color: #ef4444; }
+.valor-entrada{ color: var(--color-green-cl); }
+
+/* ===== Estado vazio ===== */
+.estado-vazio-transacoes{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: clamp(30px, 8vw, 50px) clamp(16px, 4vw, 24px);
+}
+.estado-vazio-transacoes i{
+  font-size: clamp(32px, 8vw, 44px);
+  color: var(--color-gray);
+  margin-bottom: 4px;
+}
+.estado-vazio-transacoes p{
+  font-size: clamp(15px, 3.5vw, 17px);
+  font-weight: 600;
+  color: var(--color-white);
+}
+.estado-vazio-transacoes span{
+  font-size: clamp(12.5px, 3vw, 14px);
+  color: var(--color-gray);
+  max-width: 280px;
+}
+
+@media (min-width: 500px) {
+  .container{ max-width: 560px; }
+  .cartao-carteira-wrap{ max-width: 420px; }
+}
+
+@media (min-width: 768px) {
+  .container{ max-width: 768px; padding-left: 24px; padding-right: 24px; }
+  .cartao-carteira-wrap{ max-width: 520px; }
+  .cartao-saldo{ font-size: 32px; }
+  .acoes-carteira{ max-width: 500px; margin: 0 auto; width: 100%; }
+  .titulo-secao{ font-size: 17px; }
+  .abas-transacoes{ max-width: 420px; }
+  .transacao-item{ padding: 16px 18px; }
+}

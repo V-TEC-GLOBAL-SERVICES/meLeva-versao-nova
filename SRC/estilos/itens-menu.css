@@ -1,0 +1,388 @@
+/* ===== Estrutura base das páginas secundárias ===== */
+.pagina-secundaria{
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-escuro);
+  padding-bottom: clamp(24px, 6vw, 32px);
+}
+
+.topo-secundario{
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(8px, 2.5vw, 12px);
+  padding: clamp(12px, 4vw, 18px) clamp(12px, 4vw, 20px) clamp(8px, 2vw, 12px);
+}
+.topo-secundario-textos{
+  flex: 1;
+  min-width: 0;
+}
+.titulo-secundario{
+  font-size: clamp(17px, 4.5vw, 21px);
+  font-weight: 600;
+  color: var(--color-white);
+}
+.subtitulo-secundario{
+  font-size: clamp(11.5px, 2.8vw, 13px);
+  color: var(--color-gray);
+  display: block;
+  margin-top: 3px;
+}
+.botao-voltar-secundario{
+  background: transparent;
+  border: none;
+  color: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  cursor: pointer;
+  border-radius: 50%;
+  text-decoration: none;
+  font-size: 18px;
+  margin-top: 2px;
+  transition: background .15s ease;
+}
+.botao-voltar-secundario:hover{ background: var(--color-gray-transp); }
+
+.conteudo-secundario{
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 3vw, 16px);
+  padding: 0 clamp(12px, 4vw, 16px);
+}
+
+.titulo-bloco{
+  font-size: clamp(13.5px, 3.2vw, 15px);
+  font-weight: 600;
+  color: var(--color-white);
+  margin-top: clamp(4px, 1vw, 6px);
+}
+
+/* ===== Cartão genérico ===== */
+.cartao-generico{
+  background: var(--field-bg);
+  border-radius: var(--radius-md);
+  padding: clamp(14px, 3.5vw, 18px);
+}
+
+/* ===== Lista de opções (linhas com ícone + seta) ===== */
+.lista-opcoes{
+  background: var(--field-bg);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.opcao-linha{
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 3vw, 14px);
+  width: 100%;
+  padding: clamp(12px, 3vw, 15px) clamp(14px, 3.5vw, 18px);
+  border: none;
+  border-bottom: 1px solid var(--divider);
+  background: transparent;
+  color: var(--color-white);
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: var(--font-principal), sans-serif;
+  font-size: clamp(13px, 3vw, 14.5px);
+}
+.opcao-linha:last-child{ border-bottom: none; }
+.opcao-linha i:first-child{
+  color: var(--color-green-cl);
+  font-size: clamp(14px, 3vw, 16px);
+  width: 20px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.opcao-linha-textos{
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.opcao-linha-titulo{ font-weight: 600; }
+.opcao-linha-descricao{
+  font-size: clamp(11px, 2.5vw, 12px);
+  color: var(--color-gray);
+}
+.opcao-linha .seta{
+  color: var(--color-gray);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+.opcao-perigo{ color: #ef4444; }
+.opcao-perigo i:first-child{ color: #ef4444; }
+
+/* ===== Interruptor (toggle switch) ===== */
+.interruptor{
+  position: relative;
+  width: 44px;
+  height: 26px;
+  flex-shrink: 0;
+}
+.interruptor input{
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+.interruptor-trilho{
+  position: absolute;
+  inset: 0;
+  background: var(--color-gray-transp);
+  border-radius: 30px;
+  transition: background .2s ease;
+  cursor: pointer;
+}
+.interruptor-trilho::before{
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-white);
+  transition: transform .2s ease;
+}
+.interruptor input:checked + .interruptor-trilho{ background: var(--color-green-cl); }
+.interruptor input:checked + .interruptor-trilho::before{
+  transform: translateX(18px);
+  background: var(--color-escuro);
+}
+
+/* ===== Botões padrão ===== */
+.botao-primario{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border: none;
+  border-radius: 30px;
+  padding: clamp(12px, 3vw, 15px) 0;
+  background: linear-gradient(90deg, var(--color-green-claro), var(--color-green-cl));
+  color: var(--color-escuro);
+  font-weight: 700;
+  font-size: clamp(13.5px, 3vw, 15px);
+  cursor: pointer;
+  font-family: var(--font-principal), sans-serif;
+}
+.botao-secundario{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  border: 1px solid var(--divider);
+  border-radius: 30px;
+  padding: clamp(12px, 3vw, 15px) 0;
+  background: transparent;
+  color: var(--color-white);
+  font-weight: 600;
+  font-size: clamp(13px, 3vw, 14.5px);
+  cursor: pointer;
+  font-family: var(--font-principal), sans-serif;
+}
+
+/* ===== Promoções ===== */
+.promocao-cartao{
+  background: var(--field-bg);
+  border-radius: var(--radius-md);
+  padding: clamp(14px, 3.5vw, 18px);
+}
+.promocao-badge{
+  display: inline-block;
+  background: var(--color-green-select);
+  color: var(--color-green-cl);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 30px;
+  margin-bottom: 8px;
+}
+.promocao-titulo{
+  font-size: clamp(14.5px, 3.4vw, 16px);
+  font-weight: 700;
+  color: var(--color-white);
+  margin-bottom: 4px;
+}
+.promocao-descricao{
+  font-size: clamp(12px, 2.8vw, 13px);
+  color: var(--color-gray);
+  margin-bottom: 12px;
+}
+.promocao-rodape{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-top: 1px solid var(--divider);
+  padding-top: 10px;
+}
+.promocao-codigo{
+  font-family: monospace;
+  font-weight: 700;
+  color: var(--color-green-cl);
+  letter-spacing: 1px;
+  font-size: clamp(13px, 3vw, 14.5px);
+}
+.promocao-validade{
+  font-size: 11px;
+  color: var(--color-gray);
+}
+.botao-copiar{
+  background: transparent;
+  border: 1px solid var(--color-green-cl);
+  color: var(--color-green-cl);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ===== Convidar amigos ===== */
+.convite-cartao{
+  background: linear-gradient(135deg, var(--color-green), var(--color-green-cl));
+  border-radius: var(--radius-md);
+  padding: clamp(18px, 4.5vw, 24px);
+  text-align: center;
+}
+.convite-cartao h2{
+  color: var(--color-white);
+  font-size: clamp(18px, 4.5vw, 22px);
+  margin-bottom: 6px;
+}
+.convite-cartao p{
+  color: color-mix(in srgb, var(--color-white) 85%, transparent);
+  font-size: clamp(12.5px, 3vw, 14px);
+  margin-bottom: 16px;
+}
+.convite-codigo-box{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: color-mix(in srgb, var(--color-escuro) 25%, transparent);
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin-bottom: 14px;
+}
+.convite-codigo{
+  font-family: monospace;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--color-white);
+  font-size: clamp(15px, 3.5vw, 18px);
+}
+.convite-estatisticas{
+  display: flex;
+  gap: clamp(10px, 3vw, 14px);
+}
+.estatistica-item{
+  flex: 1;
+  background: var(--field-bg);
+  border-radius: var(--radius-md);
+  padding: clamp(12px, 3vw, 16px);
+  text-align: center;
+}
+.estatistica-valor{
+  font-size: clamp(18px, 4.5vw, 22px);
+  font-weight: 700;
+  color: var(--color-green-cl);
+}
+.estatistica-label{
+  font-size: clamp(11px, 2.6vw, 12px);
+  color: var(--color-gray);
+  margin-top: 2px;
+}
+.passos-lista{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.passo-item{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.passo-numero{
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-green-select);
+  color: var(--color-green-cl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+}
+.passo-texto{
+  font-size: clamp(12.5px, 2.9vw, 14px);
+  color: var(--color-white);
+}
+
+/* ===== FAQ / Ajuda (acordeão) ===== */
+.faq-item{
+  background: var(--field-bg);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+.faq-pergunta{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: clamp(12px, 3vw, 15px) clamp(14px, 3.5vw, 16px);
+  color: var(--color-white);
+  font-family: var(--font-principal), sans-serif;
+  font-size: clamp(13px, 3vw, 14.5px);
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  gap: 10px;
+}
+.faq-pergunta i{
+  color: var(--color-green-cl);
+  transition: transform .2s ease;
+  flex-shrink: 0;
+}
+.faq-item.aberta .faq-pergunta i{ transform: rotate(180deg); }
+.faq-resposta{
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .25s ease;
+}
+.faq-resposta p{
+  padding: 0 clamp(14px, 3.5vw, 16px) clamp(12px, 3vw, 15px);
+  font-size: clamp(12px, 2.8vw, 13.5px);
+  color: var(--color-gray);
+  line-height: 1.5;
+}
+.faq-item.aberta .faq-resposta{ max-height: 240px; }
+
+/* ===== Responsivo ===== */
+@media (min-width: 500px) {
+  .pagina-secundaria{ max-width: 560px; }
+}
+
+@media (min-width: 768px) {
+  .pagina-secundaria{ max-width: 768px; }
+  .topo-secundario{ padding: 20px 24px 14px; }
+  .conteudo-secundario{ padding: 0 24px; gap: 18px; }
+  .titulo-secundario{ font-size: 24px; }
+  .convite-cartao{ padding: 28px; }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../SRC/estilos/itens-menu.css">
+    <link rel="stylesheet" href="../SRC/estilos/import.css">
+    <title>Configurações</title>
+</head>
+<body>
+    <main class="pagina-secundaria">
+
+        <section class="topo-secundario">
+            <a href="../home.html" class="botao-voltar-secundario" aria-label="Voltar">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="topo-secundario-textos">
+                <h1 class="titulo-secundario">Configurações</h1>
+                <span class="subtitulo-secundario">Preferências da sua conta.</span>
+            </div>
+        </section>
+
+        <div class="conteudo-secundario">
+
+            <h3 class="titulo-bloco">Conta</h3>
+            <div class="lista-opcoes">
+                <a href="../perfil.html" class="opcao-linha">
+                    <i class="fa-solid fa-user"></i>
+                    <div class="opcao-linha-textos">
+                        <span class="opcao-linha-titulo">Editar perfil</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta"></i>
+                </a>
+                <button class="opcao-linha">
+                    <i class="fa-solid fa-lock"></i>
+                    <div class="opcao-linha-textos">
+                        <span class="opcao-linha-titulo">Alterar senha</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta"></i>
+                </button>
+                <a href="carteira.html" class="opcao-linha">
+                    <i class="fa-solid fa-credit-card"></i>
+                    <div class="opcao-linha-textos">
+                        <span class="opcao-linha-titulo">Métodos de pagamento</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta"></i>
+                </a>
+            </div>
+
+            <h3 class="titulo-bloco">Preferências</h3>
+            <div class="lista-opcoes">
+                <button class="opcao-linha">
+                    <i class="fa-solid fa-language"></i>
+                    <div class="opcao-linha-textos">
+                        <span class="opcao-linha-titulo">Idioma</span>
+                        <span class="opcao-linha-descricao">Português</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta"></i>
+                </button>
+            </div>
+
+            <h3 class="titulo-bloco">Sobre</h3>
+            <div class="lista-opcoes">
+                <button class="opcao-linha">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <div class="opcao-linha-textos">
+                        <span class="opcao-linha-titulo">Termos e condições</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta"></i>
+                </button>
+                <button class="opcao-linha">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <div class="opcao-linha-textos">
+                        <span class="opcao-linha-titulo">Política de privacidade</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right seta"></i>
+                </button>
+            </div>
+
+            <h3 class="titulo-bloco">Zona de risco</h3>
+            <div class="lista-opcoes">
+                <button class="opcao-linha opcao-perigo" id="botao-eliminar-conta">
+                    <i class="fa-solid fa-trash"></i>
+                    <div class="opcao-linha-textos">
+                        <span class="opcao-linha-titulo">Eliminar conta</span>
+                    </div>
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="../SRC/scripts/itens-menu/scripts.js"></script>
+</body>
+</html>

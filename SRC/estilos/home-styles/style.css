@@ -62,6 +62,7 @@ body.menu-open{
   text-align:left;
   cursor:pointer;
   backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
 }
 .locate-pill .dot-icon{ 
     flex-shrink:0; 

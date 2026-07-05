@@ -248,7 +248,7 @@
 }
 
 @media (min-width: 768px) {
-  .pagina-perfil{ max-width: 680px; padding-left: 24px; padding-right: 24px; }
+  .pagina-perfil{ max-width: 768px; padding-left: 24px; padding-right: 24px; }
   .perfil-formulario{ padding: 20px; }
   .perfil-opcao{ padding: 16px 18px; }
 }

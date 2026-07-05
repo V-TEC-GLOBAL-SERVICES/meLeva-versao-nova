@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="SRC/estilos/sidebar-bottom.css">
+    <link rel="stylesheet" href="SRC/estilos/import.css">
+    <link rel="stylesheet" href="SRC/estilos/carteira/style.css">
+    <title>Carteira</title>
+</head>
+<body>
+    <nav id="sidebar-bottom">
+        <div id="side-bottom-contents">
+            <ul id="side-bottom-itens">
+                <li class="side-bottom-item ">
+                    <a href="home.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>
+                            Início
+                        </span>
+                    </a>
+                </li>
+                <li class="side-bottom-item">
+                    <a href="viagens.html">
+                        <i class="fa-solid fa-car"></i>
+                        <span>
+                            Viagens
+                        </span>
+                    </a>
+                </li>
+                <li class="side-bottom-item">
+                    <a href="solicitar-v.html">
+                        <i class="fa-solid fa-location-arrow"></i>
+                        <span>
+                            Solicitar
+                        </span>
+                    </a>
+                </li>
+                <li class="side-bottom-item">
+                    <a href="carteira.html">
+                        <i class="fa-solid fa-credit-card active"></i>
+                        <span>
+                            Carteira
+                        </span>
+                    </a>
+                </li>
+                <li class="side-bottom-item">
+                    <a href="perfil.html">
+                        <i class="fa-regular fa-circle-user"></i>
+                        <span>
+                            Perfil
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <main class="container">
+
+        <!-- Cartão da carteira (frente/verso) -->
+        <div class="cartao-carteira-wrap">
+            <div class="cartao-carteira" id="cartao-carteira">
+
+                <!-- Frente -->
+                <div class="cartao-face cartao-frente">
+                    <div class="cartao-topo">
+                        <span class="cartao-label">Carteira meLeva</span>
+                        <i class="fa-solid fa-wallet cartao-icone"></i>
+                    </div>
+
+                    <h2 class="cartao-saldo" id="carteira-saldo">12.450 Kz</h2>
+
+                    <span
+                        class="cartao-numero"
+                        id="cartao-numero"
+                        data-mascarado="•••• •••• •••• 4821"
+                        data-completo="5421 7788 3390 4821"
+                    >•••• •••• •••• 4821</span>
+
+                    <div class="cartao-rodape">
+                        <div class="cartao-titular">
+                            <span class="cartao-titular-label">Titular</span>
+                            <span class="cartao-titular-nome">Alexandre Silva</span>
+                        </div>
+                        <i class="fa-solid fa-rotate cartao-dica-flip" title="Toque no cartão para ver o verso"></i>
+                    </div>
+                </div>
+
+                <!-- Verso -->
+                <div class="cartao-face cartao-verso">
+                    <div class="cartao-tarja"></div>
+
+                    <div class="cartao-verso-linha">
+                        <span class="cartao-verso-label">Número completo</span>
+                        <span class="cartao-verso-valor">5421 7788 3390 4821</span>
+                    </div>
+
+                    <div class="cartao-verso-linha">
+                        <span class="cartao-verso-label">Titular</span>
+                        <span class="cartao-verso-valor">Alexandre Silva</span>
+                    </div>
+
+                    <div class="cartao-verso-linha-dupla">
+                        <div class="cartao-verso-linha">
+                            <span class="cartao-verso-label">Emitido em</span>
+                            <span class="cartao-verso-valor">03/2026</span>
+                        </div>
+                        <div class="cartao-verso-linha">
+                            <span class="cartao-verso-label">Estado</span>
+                            <span class="cartao-verso-valor cartao-verso-ativo">Ativa</span>
+                        </div>
+                    </div>
+
+                    <span class="cartao-verso-voltar">Toque para voltar</span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Ações rápidas -->
+        <div class="acoes-carteira">
+            <button class="acao-carteira" id="acao-adicionar">
+                <i class="fa-solid fa-plus"></i>
+                <span>Adicionar</span>
+            </button>
+            <button class="acao-carteira" id="acao-levantar">
+                <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                <span>Levantar</span>
+            </button>
+            <button class="acao-carteira" id="acao-metodos">
+                <i class="fa-solid fa-credit-card"></i>
+                <span>Métodos</span>
+            </button>
+        </div>
+
+        <!-- Histórico de transações -->
+        <h3 class="titulo-secao">Histórico de transações</h3>
+
+        <div class="abas-transacoes">
+            <button class="aba-transacao ativa" data-filtro="todas">Todas</button>
+            <button class="aba-transacao" data-filtro="entradas">Entradas</button>
+            <button class="aba-transacao" data-filtro="saidas">Saídas</button>
+        </div>
+
+        <div class="lista-transacoes" id="lista-transacoes">
+
+            <div class="transacao-item" data-tipo="saida">
+                <div class="transacao-icone icone-saida">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+                <div class="transacao-info">
+                    <span class="transacao-titulo">Viagem — Shopping Fortaleza</span>
+                    <span class="transacao-data">Hoje, 14:32</span>
+                </div>
+                <span class="transacao-valor valor-saida">- 2.800 Kz</span>
+            </div>
+
+            <div class="transacao-item" data-tipo="entrada">
+                <div class="transacao-icone icone-entrada">
+                    <i class="fa-solid fa-arrow-down"></i>
+                </div>
+                <div class="transacao-info">
+                    <span class="transacao-titulo">Depósito via Multicaixa</span>
+                    <span class="transacao-data">Ontem, 09:00</span>
+                </div>
+                <span class="transacao-valor valor-entrada">+ 10.000 Kz</span>
+            </div>
+
+            <div class="transacao-item" data-tipo="saida">
+                <div class="transacao-icone icone-saida">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+                <div class="transacao-info">
+                    <span class="transacao-titulo">Viagem — Centro, Huambo</span>
+                    <span class="transacao-data">12 Jun, 19:45</span>
+                </div>
+                <span class="transacao-valor valor-saida">- 1.500 Kz</span>
+            </div>
+
+            <div class="transacao-item" data-tipo="entrada">
+                <div class="transacao-icone icone-entrada">
+                    <i class="fa-solid fa-arrow-down"></i>
+                </div>
+                <div class="transacao-info">
+                    <span class="transacao-titulo">Depósito via Multicaixa</span>
+                    <span class="transacao-data">08 Jun, 17:20</span>
+                </div>
+                <span class="transacao-valor valor-entrada">+ 5.000 Kz</span>
+            </div>
+
+        </div>
+
+        <div class="estado-vazio-transacoes" id="estado-vazio-transacoes" hidden>
+            <i class="fa-solid fa-receipt"></i>
+            <p>Nenhuma transação por aqui</p>
+            <span>O seu histórico vai aparecer nesta página assim que tiver movimentos.</span>
+        </div>
+
+    </main>
+    <script src="SRC/scripts/carteira/script.js"></script>
+    <script src="SRC/scripts/sidebar-bottom.js"></script>
+</body>
+</html>

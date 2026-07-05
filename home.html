@@ -7,10 +7,9 @@
     <link rel="preconnect" href="https://a.basemaps.cartocdn.com">
     <link rel="preconnect" href="https://b.basemaps.cartocdn.com">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="SRC/estilos/home-styles/style.css">
     <link rel="stylesheet" href="SRC/estilos/import.css">
     <link rel="stylesheet" href="SRC/estilos/import-headers.css">
-    <link rel="stylesheet" href="SRC/estilos/home-styles/style.css">
-    <link rel="stylesheet" href="SRC/estilos/maps.css">
     <title>Ínicio</title>
 </head>
 <body>
@@ -25,71 +24,60 @@
                 <span class="text-span">Bem vindo ao meLeva</span>
             </div>
         </div>
-        <i class="fa-regular fa-bell" id="notificacao"></i>
+        <a href="iten-menu/notificacao.html"><i class="fa-regular fa-bell" id="notificacao"></i></a>
     </header>
 
-    <nav id="sidebar-top">
-        <div id="sidebar-content-top">
-            <div id="user">
-                <img src="SRC/imagem/avatar.png" alt="avatar" id="user-avatar">
-                <div class="user-info">
+    <nav id="menu-lateral">
+        <div id="menu-lateral-conteudo">
+            <div id="menu-lateral-utilizador">
+                <img src="SRC/imagem/avatar.png" alt="avatar" id="utilizador-avatar">
+                <div class="utilizador-info">
                     <span class="item-description">Alexandre</span>
                     <span class="item-description">Para onde vamos hoje?</span>
                 </div>
             </div>
-            <ul id="side-top-itens">
-                    <li class="side-top-item active">
-                        <a href="#">
-                            <i class="fa-solid fa-chart-line"></i>
-                            <span class="item-description">
-                                Dashboard
-                            </span>
-                        </a>
-                    </li>
-                    <li class="side-top-item">
-                        <a href="#">
-                            <i class="fa-solid fa-user"></i>
-                            <span class="item-description">
-                                Usuários
-                            </span>
-                        </a>
-                    </li>
-                    <li class="side-top-item">
-                        <a href="#">
-                            <i class="fa-solid fa-bell"></i>
-                            <span class="item-description">
-                                Notificações
-                            </span>
-                        </a>
-                    </li>
-                    <li class="side-top-item">
-                        <a href="#">
-                            <i class="fa-solid fa-box"></i>
-                            <span class="item-description">
-                                Produtos
-                            </span>
-                        </a>
-                    </li>
-                    <li class="side-top-item">
-                        <a href="#">
-                            <i class="fa-solid fa-image"></i>
-                            <span class="item-description">
-                                Imagens
-                            </span>
-                        </a>
-                    </li>
-                    <li class="side-top-item">
-                        <a href="#">
-                            <i class="fa-solid fa-gear"></i>
-                            <span class="item-description">
-                                Configurações
-                            </span>
-                        </a>
-                    </li>
-                </ul>
-            </div>
+
+            <ul id="menu-lateral-itens">
+                <li class="menu-lateral-item">
+                    <a href="iten-menu/promocoes.html">
+                        <i class="fa-solid fa-tags"></i>
+                        <span class="item-description">Promoções</span>
+                    </a>
+                </li>
+                <li class="menu-lateral-item">
+                    <a href="iten-menu/convidar-amigo.html">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span class="item-description">Convidar amigos</span>
+                    </a>
+                </li>
+                <li class="menu-lateral-item">
+                    <a href="iten-menu/seguranca.html">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span class="item-description">Segurança</span>
+                    </a>
+                </li>
+                <li class="menu-lateral-item">
+                    <a href="iten-menu/notificacao.html">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="item-description">Notificações</span>
+                    </a>
+                </li>
+                <li class="menu-lateral-item">
+                    <a href="iten-menu/ajuda-suporte.html">
+                        <i class="fa-solid fa-circle-question"></i>
+                        <span class="item-description">Ajuda e suporte</span>
+                    </a>
+                </li>
+                <li class="menu-lateral-item">
+                    <a href="iten-menu/configuracoes.html">
+                        <i class="fa-solid fa-gear"></i>
+                        <span class="item-description">Configurações</span>
+                    </a>
+                </li>
+            </ul>
         </div>
 
+        <!-- Logout: mantido exatamente como estava -->
         <div id="logout">
             <a href="#" id="logout-btn">
                 <i class="fa-solid fa-right-from-bracket"></i>
@@ -97,6 +85,7 @@
             </a>
         </div>
     </nav>
+
 
     <nav id="sidebar-bottom">
         <div id="side-bottom-contents">
@@ -164,7 +153,7 @@
     </main>
     
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="SRC/scripts/sidebar-top.js"></script>
+    <script src="SRC/scripts/menu-lateral.js"></script>
     <script src="SRC/scripts/maps.js"></script>
     <script src="SRC/scripts/sidebar-bottom.js"></script>
 </body>
