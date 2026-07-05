@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="SRC/estilos/perfil/style.css">
+    <link rel="stylesheet" href="SRC/estilos/import.css">
+    <link rel="stylesheet" href="SRC/estilos/import-headers.css">
+    <title>Perfil</title>
+</head>
+<body>
+    
+    <nav id="sidebar-top">
+        <div id="sidebar-content-top">
+            <div id="user">
+                <img src="SRC/imagem/avatar.png" alt="avatar" id="user-avatar">
+                <div class="user-info">
+                    <span class="item-description">Alexandre</span>
+                    <span class="item-description">Para onde vamos hoje?</span>
+                </div>
+            </div>
+            <ul id="side-top-itens">
+                    <li class="side-top-item active">
+                        <a href="#">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span class="item-description">
+                                Dashboard
+                            </span>
+                        </a>
+                    </li>
+                    <li class="side-top-item">
+                        <a href="#">
+                            <i class="fa-solid fa-user"></i>
+                            <span class="item-description">
+                                Usuários
+                            </span>
+                        </a>
+                    </li>
+                    <li class="side-top-item">
+                        <a href="#">
+                            <i class="fa-solid fa-bell"></i>
+                            <span class="item-description">
+                                Notificações
+                            </span>
+                        </a>
+                    </li>
+                    <li class="side-top-item">
+                        <a href="#">
+                            <i class="fa-solid fa-box"></i>
+                            <span class="item-description">
+                                Produtos
+                            </span>
+                        </a>
+                    </li>
+                    <li class="side-top-item">
+                        <a href="#">
+                            <i class="fa-solid fa-image"></i>
+                            <span class="item-description">
+                                Imagens
+                            </span>
+                        </a>
+                    </li>
+                    <li class="side-top-item">
+                        <a href="#">
+                            <i class="fa-solid fa-gear"></i>
+                            <span class="item-description">
+                                Configurações
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="logout">
+            <a href="#" id="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span class="item-logout item-description">Logout</span>
+            </a>
+        </div>
+    </nav>
+    <nav id="sidebar-bottom">
+        <div id="side-bottom-contents">
+            <ul id="side-bottom-itens">
+                <li class="side-bottom-item ">
+                    <a href="home.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>
+                            Início
+                        </span>
+                    </a>
+                </li>
+                <li class="side-bottom-item">
+                    <a href="viagens.html">
+                        <i class="fa-solid fa-car"></i>
+                        <span>
+                            Viagens
+                        </span>
+                    </a>
+                </li>
+                <li class="side-bottom-item">
+                    <a href="solicitar-v.html">
+                        <i class="fa-solid fa-location-arrow"></i>
+                        <span>
+                            Solicitar
+                        </span>
+                    </a>
+                </li>
+                <li class="side-bottom-item">
+                    <a href="#">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>
+                            Carteira
+                        </span>
+                    </a>
+                </li>
+                <li class="side-bottom-item">
+                    <a href="perfil.html">
+                        <i class="fa-regular fa-circle-user active"></i>
+                        <span>
+                            Perfil
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+    <main class="pagina-perfil">
+
+        <!-- Foto e nome -->
+        <section class="perfil-cabecalho">
+            <div class="perfil-foto-wrap">
+                <img
+                    src="https://ui-avatars.com/api/?name=Alexandre+Cavambe&background=131716&color=5dd428&size=200"
+                    alt="Foto de perfil"
+                    class="perfil-foto"
+                    id="perfil-foto"
+                >
+                <button class="perfil-editar-foto" id="perfil-editar-foto" aria-label="Alterar foto de perfil">
+                    <i class="fa-solid fa-camera"></i>
+                </button>
+                <input type="file" id="perfil-input-foto" accept="image/*" hidden>
+            </div>
+
+            <h1 class="perfil-nome" id="perfil-nome-exibicao">Alexandre Cavambe</h1>
+            <span class="perfil-selo">
+                <i class="fa-solid fa-circle-check"></i>
+                Conta verificada
+            </span>
+        </section>
+
+        <!-- Formulário de edição -->
+        <section class="perfil-formulario">
+            <div class="perfil-formulario-cabecalho">
+                <h2>Informações pessoais</h2>
+                <button class="perfil-botao-editar" id="perfil-botao-editar">
+                    <i class="fa-solid fa-pen"></i>
+                    <span>Editar</span>
+                </button>
+            </div>
+
+            <div class="perfil-campo">
+                <label for="perfil-input-nome">Nome completo</label>
+                <input type="text" id="perfil-input-nome" value="Alexandre Cavambe" disabled>
+            </div>
+
+            <div class="perfil-campo">
+                <label for="perfil-input-telefone">Telefone</label>
+                <input type="tel" id="perfil-input-telefone" value="+244 923 456 789" disabled>
+            </div>
+
+            <div class="perfil-campo">
+                <label for="perfil-input-email">Email</label>
+                <input type="email" id="perfil-input-email" value="alexandrecavambe@email.com" disabled>
+            </div>
+
+            <div class="perfil-acoes-edicao" id="perfil-acoes-edicao" hidden>
+                <button class="perfil-botao-cancelar" id="perfil-botao-cancelar">Cancelar</button>
+                <button class="perfil-botao-guardar" id="perfil-botao-guardar">Guardar alterações</button>
+            </div>
+        </section>
+
+        <!-- Outras opções -->
+        <section class="perfil-opcoes">
+            <button class="perfil-opcao" id="perfil-opcao-senha">
+                <i class="fa-solid fa-lock"></i>
+                <span>Alterar senha</span>
+                <i class="fa-solid fa-chevron-right seta"></i>
+            </button>
+            <button class="perfil-opcao" id="perfil-opcao-notificacoes">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notificações</span>
+                <i class="fa-solid fa-chevron-right seta"></i>
+            </button>
+            <button class="perfil-opcao" id="perfil-opcao-ajuda">
+                <i class="fa-solid fa-circle-question"></i>
+                <span>Ajuda e suporte</span>
+                <i class="fa-solid fa-chevron-right seta"></i>
+            </button>
+            <button class="perfil-opcao perfil-opcao-sair" id="perfil-botao-sair">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Sair da conta</span>
+            </button>
+        </section>
+
+        <!-- Aviso de sucesso -->
+        <div class="perfil-toast" id="perfil-toast" hidden>Alterações guardadas com sucesso</div>
+
+    </main>
+    <script src="SRC/scripts/sidebar-top.js"></script>
+    <script src="SRC/scripts/sidebar-bottom.js"></script>
+    <script src="SRC/scripts/perfil/perfil.js"></script>
+</body>
+</html>

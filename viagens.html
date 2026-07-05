@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="SRC/estilos/import-headers.css">
+    <link rel="stylesheet" href="SRC/estilos/import.css">
+    <link rel="stylesheet" href="SRC/estilos/viagens/style.css">
+    <title>Viagens</title>
+</head>
+<body>
+    <div class="overlay"></div>
+    <header>
+        <div id="menu">
+            <button type="button" class="btn-menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="menu-user-info">
+                <span>Olá, Alexandre</span>
+                <span class="text-span">Bem vindo ao meLeva</span>
+            </div>
+        </div>
+        <i class="fa-regular fa-bell" id="notificacao"></i>
+    </header>
+    <nav id="sidebar-top">
+        <div id="sidebar-content-top">
+            <div id="user">
+                <img src="SRC/imagem/avatar.png" alt="avatar" id="user-avatar">
+                <div class="user-info">
+                    <span class="item-description">Alexandre</span>
+                    <span class="item-description">Para onde vamos hoje?</span>
+                </div>
+            </div>
+            <ul id="side-top-itens">
+                    <li class="side-top-item active">
+                        <a href="#">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span class="item-description">
+                                Dashboard
+                            </span>
+                        </a>
+                    </li>
+                    <li class="side-top-item">
+                        <a href="#">
+                            <i class="fa-solid fa-user"></i>
+                            <span class="item-description">
+                                Usuários
+                            </span>
+                        </a>
+                    </li>
+                    <li class="side-top-item">
+                        <a href="#">
+                            <i class="fa-solid fa-bell"></i>
+                            <span class="item-description">
+                                Notificações
+                            </span>
+                        </a>
+                    </li>
+                    <li class="side-top-item">
+                        <a href="#">
+                            <i class="fa-solid fa-box"></i>
+                            <span class="item-description">
+                                Produtos
+                            </span>
+                        </a>
+                    </li>
+                    <li class="side-top-item">
+                        <a href="#">
+                            <i class="fa-solid fa-image"></i>
+                            <span class="item-description">
+                                Imagens
+                            </span>
+                        </a>
+                    </li>
+                    <li class="side-top-item">
+                        <a href="#">
+                            <i class="fa-solid fa-gear"></i>
+                            <span class="item-description">
+                                Configurações
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="logout">
+            <a href="#" id="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span class="item-logout item-description">Logout</span>
+            </a>
+        </div>
+    </nav>
+    <nav id="sidebar-bottom">
+        <div id="side-bottom-contents">
+            <ul id="side-bottom-itens">
+                <li class="side-bottom-item ">
+                    <a href="home.html">
+                        <i class="fa-solid fa-house"></i>
+                        <span>
+                            Início
+                        </span>
+                    </a>
+                </li>
+                <li class="side-bottom-item">
+                    <a href="viagens.html">
+                        <i class="fa-solid fa-car active"></i>
+                        <span>
+                            Viagens
+                        </span>
+                    </a>
+                </li>
+                <li class="side-bottom-item">
+                    <a href="solicitar-v.html">
+                        <i class="fa-solid fa-location-arrow"></i>
+                        <span>
+                            Solicitar
+                        </span>
+                    </a>
+                </li>
+                <li class="side-bottom-item">
+                    <a href="#">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>
+                            Carteira
+                        </span>
+                    </a>
+                </li>
+                <li class="side-bottom-item">
+                    <a href="perfil.html">
+                        <i class="fa-regular fa-circle-user"></i>
+                        <span>
+                            Perfil
+                        </span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="pagina-viagens">
+
+        <div class="abas-viagens">
+            <button class="aba-viagem ativa" data-filtro="todas">Todas</button>
+            <button class="aba-viagem" data-filtro="concluidas">Concluídas</button>
+            <button class="aba-viagem" data-filtro="canceladas">Canceladas</button>
+        </div>
+
+        <div class="lista-viagens" id="lista-viagens">
+
+            <div class="viagem-item" data-status="concluida">
+                <div class="viagem-icone">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+                <div class="viagem-info">
+                    <div class="viagem-linha-topo">
+                        <span class="viagem-data">Hoje, 14:32</span>
+                        <span class="viagem-status status-concluida">Concluída</span>
+                    </div>
+                    <div class="viagem-rota">
+                        <div class="rota-ponto">
+                            <span class="ponto ponto-origem"></span>
+                            <span class="rota-endereco">Maianga, Huambo</span>
+                        </div>
+                        <div class="rota-linha"></div>
+                        <div class="rota-ponto">
+                            <span class="ponto ponto-destino"></span>
+                            <span class="rota-endereco">Shopping Fortaleza</span>
+                        </div>
+                    </div>
+                    <div class="viagem-linha-baixo">
+                        <span class="viagem-preco">2.800 Kz</span>
+                        <span class="viagem-plano">meLeva Estudante</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="viagem-item" data-status="concluida">
+                <div class="viagem-icone">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+                <div class="viagem-info">
+                    <div class="viagem-linha-topo">
+                        <span class="viagem-data">Ontem, 08:10</span>
+                        <span class="viagem-status status-concluida">Concluída</span>
+                    </div>
+                    <div class="viagem-rota">
+                        <div class="rota-ponto">
+                            <span class="ponto ponto-origem"></span>
+                            <span class="rota-endereco">Centro, Huambo</span>
+                        </div>
+                        <div class="rota-linha"></div>
+                        <div class="rota-ponto">
+                            <span class="ponto ponto-destino"></span>
+                            <span class="rota-endereco">Universidade José Eduardo dos Santos</span>
+                        </div>
+                    </div>
+                    <div class="viagem-linha-baixo">
+                        <span class="viagem-preco">1.500 Kz</span>
+                        <span class="viagem-plano">meLeva Econômico</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="viagem-item" data-status="cancelada">
+                <div class="viagem-icone icone-cancelada">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+                <div class="viagem-info">
+                    <div class="viagem-linha-topo">
+                        <span class="viagem-data">12 Jun, 19:45</span>
+                        <span class="viagem-status status-cancelada">Cancelada</span>
+                    </div>
+                    <div class="viagem-rota">
+                        <div class="rota-ponto">
+                            <span class="ponto ponto-origem"></span>
+                            <span class="rota-endereco">Talatona, Huambo</span>
+                        </div>
+                        <div class="rota-linha"></div>
+                        <div class="rota-ponto">
+                            <span class="ponto ponto-destino"></span>
+                            <span class="rota-endereco">Marginal, Huambo</span>
+                        </div>
+                    </div>
+                    <div class="viagem-linha-baixo">
+                        <span class="viagem-preco">—</span>
+                        <span class="viagem-plano">meLeva Conforto</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="estado-vazio" id="estado-vazio" hidden>
+            <i class="fa-solid fa-route"></i>
+            <p>Ainda não tem viagens por aqui</p>
+            <span>Quando fizer o seu primeiro pedido, ele vai aparecer nesta página.</span>
+        </div>
+
+    </main>
+
+    <script src="SRC/scripts/sidebar-top.js"></script>
+    <script src="SRC/scripts/sidebar-bottom.js"></script>
+    <script src="SRC/scripts/viagens/viagens.js"></script>
+</body>
+</html>

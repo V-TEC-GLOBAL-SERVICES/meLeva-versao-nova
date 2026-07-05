@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://a.basemaps.cartocdn.com">
+    <link rel="preconnect" href="https://b.basemaps.cartocdn.com">
+    <link rel="stylesheet" href="SRC/estilos/motorista-encontrado/style.css">
+    <link rel="stylesheet" href="SRC/estilos/import.css">
+    <title>Motorista encontrado</title>
+</head>
+<body>
+    <main class="pagina">
+
+        <!-- Topo -->
+        <section class="topo">
+            <a href="procurando-motorista.html" class="botao-icone" id="botao-voltar" aria-label="Voltar">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="topo-textos">
+                <h1 class="titulo">Motorista encontrado! 🎉</h1>
+                <span>O seu motorista está a caminho.</span>
+            </div>
+        </section>
+
+        <!-- Mapa -->
+        <section class="mapa-wrap">
+            <div id="mapa"></div>
+
+            <div class="rota-info">
+                <div class="rota-pill partida-pill">
+                    <span class="rota-valor">A sua localização</span>
+                </div>
+                <div class="rota-pill destino-pill">
+                    <span class="rota-label">Destino</span>
+                    <span class="rota-valor">Shopping Fortaleza</span>
+                </div>
+            </div>
+
+            <div class="motorista-indicador" id="motorista-indicador">
+                <i class="fa-solid fa-car-side"></i>
+            </div>
+            <div class="motorista-tag" id="motorista-tag">
+                <span class="motorista-tag-label">O motorista</span>
+                <span class="motorista-tag-valor">está a caminho</span>
+            </div>
+
+            <button class="botao-recentralizar" id="botao-recentralizar" aria-label="Centralizar mapa">
+                <i class="fa-solid fa-location-crosshairs"></i>
+            </button>
+        </section>
+
+        <!-- Cartão do motorista -->
+        <div class="cartao-motorista">
+            <div class="motorista-foto-wrap">
+                <div class="motorista-foto" role="img" aria-label="Foto do motorista João Manuel">JM</div>
+                <span class="motorista-avaliacao-selo">4.9 <i class="fa-solid fa-star"></i></span>
+            </div>
+
+            <div class="motorista-detalhes">
+                <h2 class="motorista-nome">
+                    João Manuel
+                    <i class="fa-solid fa-circle-check motorista-verificado" title="Motorista verificado"></i>
+                </h2>
+                <div class="motorista-rating">
+                    <i class="fa-solid fa-star"></i>
+                    <span>4.9</span>
+                    <span class="motorista-separador">|</span>
+                    <span>1.256 viagens</span>
+                </div>
+
+                <div class="motorista-linha">
+                    <i class="fa-solid fa-car motorista-linha-icone"></i>
+                    <div class="motorista-linha-texto">
+                        <span class="motorista-linha-valor">Toyota IST</span>
+                        <span class="motorista-linha-sub">Branco</span>
+                    </div>
+                </div>
+
+                <div class="motorista-linha">
+                    <i class="fa-solid fa-id-card motorista-linha-icone"></i>
+                    <div class="motorista-linha-texto">
+                        <span class="motorista-linha-label">Matrícula</span>
+                        <span class="motorista-linha-valor">LD-25-98-AB</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="motorista-carro" role="img" aria-label="Ilustração do veículo Toyota IST branco">
+                <i class="fa-solid fa-car-side"></i>
+            </div>
+        </div>
+
+        <!-- Estatísticas da viagem -->
+        <div class="grade-info-viagem">
+            <div class="info-viagem-item">
+                <i class="fa-regular fa-clock"></i>
+                <div class="info-viagem-texto">
+                    <span class="info-viagem-label">Chegada em</span>
+                    <span class="info-viagem-valor">3 min</span>
+                    <span class="info-viagem-sub">A caminho</span>
+                </div>
+            </div>
+            <div class="info-viagem-item">
+                <i class="fa-solid fa-location-dot"></i>
+                <div class="info-viagem-texto">
+                    <span class="info-viagem-label">Distância</span>
+                    <span class="info-viagem-valor">1.4 km</span>
+                    <span class="info-viagem-sub">Até si</span>
+                </div>
+            </div>
+            <div class="info-viagem-item">
+                <i class="fa-solid fa-route"></i>
+                <div class="info-viagem-texto">
+                    <span class="info-viagem-label">Destino</span>
+                    <span class="info-viagem-valor">Shopping Fortaleza</span>
+                    <span class="info-viagem-sub">12 min • 4.2 km</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Faixa de segurança -->
+        <div class="faixa-seguranca">
+            <div class="faixa-seguranca-icone">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="faixa-seguranca-texto">
+                <p>A sua segurança é a nossa prioridade.</p>
+                <span>Partilhe a sua viagem com alguém de confiança.</span>
+            </div>
+            <button class="botao-partilhar-viagem" id="botao-partilhar-viagem">
+                <span>Partilhar viagem</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Ações rápidas -->
+        <h3 class="titulo-secao">Ações rápidas</h3>
+        <div class="acoes-rapidas">
+            <button class="acao-rapida" id="acao-ligar">
+                <i class="fa-solid fa-phone"></i>
+                <span>Ligar</span>
+            </button>
+            <button class="acao-rapida" id="acao-chat">
+                <i class="fa-regular fa-comment-dots"></i>
+                <span>Chat</span>
+            </button>
+            <button class="acao-rapida" id="acao-partilhar">
+                <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                <span>Partilhar</span>
+            </button>
+        </div>
+
+        <!-- Progresso da viagem -->
+        <div class="progresso-viagem">
+            <div class="progresso-cabecalho">
+                <div class="progresso-icone">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+                <div class="progresso-texto">
+                    <h4>O seu motorista está a caminho</h4>
+                    <span>Aguarde alguns instantes.</span>
+                </div>
+            </div>
+            <div class="progresso-barra" id="progresso-barra">
+                <span class="progresso-ponto ativo"></span>
+                <span class="progresso-ponto ativo"></span>
+                <span class="progresso-ponto ativo"></span>
+                <span class="progresso-ponto ativo atual"></span>
+                <span class="progresso-ponto"></span>
+                <span class="progresso-ponto"></span>
+                <span class="progresso-ponto"></span>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="SRC/scripts/motorista-encontrado/motorista-encontrado.js"></script>
+</body>
+</html>

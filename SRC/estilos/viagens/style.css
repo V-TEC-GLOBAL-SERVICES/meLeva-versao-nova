@@ -1,0 +1,198 @@
+.pagina-viagens{
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: calc(var(--header-height) + clamp(10px, 3vw, 16px)) clamp(10px, 3vw, 16px) calc(var(--altura-menu-inferior) + clamp(20px, 5vw, 28px));
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-escuro);
+}
+
+/* Abas de filtro */
+.abas-viagens{
+  display: flex;
+  gap: clamp(6px, 2vw, 10px);
+  margin-bottom: clamp(14px, 3.5vw, 18px);
+}
+
+.aba-viagem{
+  flex: 1;
+  background: var(--field-bg);
+  border: 1px solid var(--divider);
+  border-radius: 30px;
+  padding: clamp(8px, 2.5vw, 10px) 0;
+  font-family: var(--font-principal), sans-serif;
+  font-size: clamp(12px, 2.8vw, 13.5px);
+  font-weight: 600;
+  color: var(--color-gray);
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.aba-viagem.ativa{
+  background: var(--color-green-select);
+  border-color: var(--color-green-cl);
+  color: var(--color-green-cl);
+}
+
+/* Lista de viagens */
+.lista-viagens{
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 3vw, 14px);
+}
+
+.viagem-item{
+  display: flex;
+  gap: clamp(10px, 3vw, 14px);
+  background: var(--field-bg);
+  border-radius: var(--radius-md);
+  padding: clamp(12px, 3vw, 16px);
+  cursor: pointer;
+  transition: background .2s ease;
+}
+.viagem-item:hover{ background: color-mix(in srgb, var(--field-bg) 85%, var(--color-white) 15%); }
+
+.viagem-icone{
+  flex-shrink: 0;
+  width: clamp(38px, 9vw, 46px);
+  height: clamp(38px, 9vw, 46px);
+  border-radius: 50%;
+  background: var(--color-green-select);
+  color: var(--color-green-cl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(15px, 3.5vw, 18px);
+}
+.viagem-icone.icone-cancelada{
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+.viagem-info{
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 2vw, 10px);
+}
+
+.viagem-linha-topo{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.viagem-data{
+  font-size: clamp(11.5px, 2.7vw, 13px);
+  color: var(--color-gray);
+}
+
+.viagem-status{
+  font-size: clamp(10.5px, 2.4vw, 11.5px);
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 30px;
+  white-space: nowrap;
+}
+.status-concluida{
+  background: var(--color-green-select);
+  color: var(--color-green-cl);
+}
+.status-cancelada{
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+}
+
+.viagem-rota{
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.rota-ponto{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ponto{
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ponto-origem{ background: var(--color-green-cl); }
+.ponto-destino{
+  background: transparent;
+  border: 2px solid var(--color-green-cl);
+}
+.rota-linha{
+  width: 1px;
+  height: 12px;
+  background: var(--divider);
+  margin-left: 3.5px;
+}
+.rota-endereco{
+  font-size: clamp(12.5px, 2.9vw, 14px);
+  color: var(--color-white);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.viagem-linha-baixo{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: clamp(6px, 1.5vw, 8px);
+  border-top: 1px solid var(--divider);
+}
+.viagem-preco{
+  font-size: clamp(13px, 3vw, 15px);
+  font-weight: 700;
+  color: var(--color-green-cl);
+}
+.viagem-plano{
+  font-size: clamp(11px, 2.5vw, 12px);
+  color: var(--color-gray);
+}
+
+/* Estado vazio */
+.estado-vazio{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: clamp(30px, 8vw, 50px) clamp(16px, 4vw, 24px);
+}
+.estado-vazio i{
+  font-size: clamp(32px, 8vw, 44px);
+  color: var(--color-gray);
+  margin-bottom: 4px;
+}
+.estado-vazio p{
+  font-size: clamp(15px, 3.5vw, 17px);
+  font-weight: 600;
+  color: var(--color-white);
+}
+.estado-vazio span{
+  font-size: clamp(12.5px, 3vw, 14px);
+  color: var(--color-gray);
+  max-width: 280px;
+}
+
+@media (min-width: 500px) {
+  .pagina-viagens{ max-width: 560px; }
+}
+
+@media (min-width: 768px) {
+  .pagina-viagens{ max-width: 768px; padding-left: 24px; padding-right: 24px; }
+  .abas-viagens{ max-width: 380px; }
+  .viagem-item{ padding: 18px; }
+  .viagem-icone{ width: 50px; height: 50px; font-size: 19px; }
+}
