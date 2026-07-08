@@ -35,9 +35,9 @@
   margin-bottom: 14px;
   box-shadow: 0 0 30px var(--accent-shadow);
 }
-.auth-logo-pin i{
-  font-size: clamp(28px, 7vw, 38px);
-  color: var(--color-green-cl);
+.auth-logo-pin img{
+  width: clamp(50px, 8vw, 38px);
+  height: clamp(50px, 8vw, 38px);
 }
 
 .auth-logo-texto{
