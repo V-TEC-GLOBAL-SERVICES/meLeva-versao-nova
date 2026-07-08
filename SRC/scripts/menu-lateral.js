@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   const menuLateral = document.getElementById('menu-lateral');
-  const sobreposicao = document.getElementById('sobreposicao-menu');
+  const sobreposicao = document.getElementById("sobreposicao-menu");
 
   
   const botaoAbrirMenu = document.querySelector('.btn-menu');
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const confirmou = confirm('Tem a certeza que deseja sair da sua conta?');
     if (confirmou) {
       localStorage.removeItem('meleva-perfil'); // mesma chave usada no perfil
-      window.location.href = 'login.html';
+      window.location.href = 'index.html';
     }
   });
 });

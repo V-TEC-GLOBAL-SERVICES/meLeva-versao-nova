@@ -1,205 +1,224 @@
 <!DOCTYPE html>
-<html lang="pt-pt">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cadastro</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
-
-        *{
-            padding: 0;
-            margin: 0;
-            box-sizing: border-box;
-            font-family: "Poppins", sans-serif;
-        }
-
-        body{
-            min-height: 100vh;
-            background: #000 url('SRC/imagem/background-1.png') no-repeat top center;
-            background-size: cover;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .container{
-            width: 90vw;
-            max-width: 800px;
-            background-color: transparent;
-            border: 1px solid #d3d2d2e1;
-            border-radius: 10px;
-            box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.15);
-            padding: 30px;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-
-        img{
-            display: block;
-            width: 10vw;
-            max-width: 200px;
-            margin: 10px auto;
-        }
-
-        
-
-        h3{
-            font-size: clamp(1rem, 5vw, 2em);
-            color: rgba(0, 235, 0, 0.671);
-            text-align: center;
-            padding: 0 0 10px 0;
-        }
-
-        .inputs-box-label{
-            position: relative;
-            width: 100%;
-            height: 40px;
-            margin: 20px 0;
-            
-
-                label{
-                    position: absolute;
-                    left: 18px;
-                    top: 12px;
-                    color: #8d8b8b;
-                    font-size: 14px;
-                    pointer-events: none;
-                    transition: 0.5s ease;
-                }
-
-                input{
-                    width: 100%;
-                    height: 45px;
-                    background-color: transparent;
-                    color: #ffffffcc;
-                    font-size: 1em;
-                    padding: 12px 10px;
-                    border: none;
-                    outline: none;
-                    border-radius: 18px;
-                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
-
-
-                    &:focus{
-                        outline: 1px solid green;
-                    }
-                }
-            }
-
-            .inputs-box-label input:focus + label{
-                transform: translateY(-23px);
-                font-size: 12px;
-                color: green;
-                font-weight: 400;
-                background: greenyellow;
-                padding: 0 5px;
-                border-radius: 5px;
-            } 
-
-            .inputs-box-label input:valid + label{
-                top: -12px;
-                font-size: 12px;
-                color: green;
-                font-weight: 400;
-                padding: 0 5px;
-                border-radius: 5px;
-            } 
-
-            input:-webkit-autofill {
-                -webkit-box-shadow: 0 0 0px 1000px transparent inset;
-                -webkit-text-fill-color: #fff;
-                transition: background-color 5000s ease-in-out 0s;
-            }
-
-            button{
-                width: 100%;
-                height: 45px;
-                background-color: rgb(3, 75, 3);
-                border: none;
-                border-radius: 40px;
-                cursor: pointer;
-                color: #fff;
-                font-weight: bold;
-                margin: 10px 0;
-                box-shadow: 0 0 10px rgba(0, 0, 0, .1);
-                transition: all 0.5s;
-
-                &:active{
-                    transform: scale(0.8);
-                    background-color: rgb(62, 165, 62);
-                }
-            }
-
-            .account{
-                text-align: center;
-                padding: 8px;
-                margin: 10px 0;
-
-                p{
-                    color: #fff;
-                    font-weight: 600;
-                    font-size: clamp(12px, 2vw, 18px);
-                    
-
-                    a{
-                        color: rgb(0, 128, 0);
-                        font-weight: 600;
-                        text-decoration: none;
-                        padding-left: 2px;
-                        transition: all 0.4s;
-
-
-                        &:active{
-                            color: rgb(2, 187, 2);
-                            background-color: green;
-                        }
-
-                        &:hover{
-                            color: rgb(2, 187, 2);
-                            text-decoration: underline;
-                        }
-                    }
-                }
-            }
-
-
-
-        
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="SRC/estilos/autenticacao.css">
+    <link rel="stylesheet" href="SRC/estilos/import.css">
+    <title>Criar conta — meLeva</title>
 </head>
 <body>
-    <main class="container">
-        <img src="SRC/imagem/meLeva.png" alt="Logo do meLeva">
-        <form action="">
-            <h3>Registro</h3>
-            <div class="inputs-box-label">
-                <input type="text" name="" id="box-name" required>
-                <label for="">Digite seu nome</label>
-            </div>
-            <div class="inputs-box-label">
-                <input type="email" name="" id="box-email" required>
-                <label for="">Digite seu email</label>
-            </div>
-            <div class="inputs-box-label">
-                <input type="text" name="" id="box-endereco" required>
-                <label for="">Digite seu endereço</label>
-            </div>
-            <div class="inputs-box-label">
-                <input type="password" name="" id="box-password" required>
-                <label for="">Senha</label>
-            </div>
-            <div class="inputs-box-label">
-                <input type="password" name="" id="box-password-confirm" required>
+    <main class="pagina-auth pagina-cadastro">
 
-                <label for="">Confirmar senha</label>
+        <!-- ===== Passo 1 ===== -->
+        <section class="tela-cadastro ativa" data-passo="1">
+            <div class="cadastro-topo">
+                <button class="botao-voltar-cadastro" id="voltar-passo1" aria-label="Voltar">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
             </div>
-            <button type="submit">Registrar</button>
-            <div class="account">
-                <p>Já tem uma conta? <a href="login.html">Entrar</a></p>
-                
+
+            <h1 class="cadastro-titulo">Criar conta</h1>
+            <p class="cadastro-subtitulo">Vamos começar com suas informações da conta.</p>
+
+            <div class="progresso-passos">
+                <span class="passo-circulo ativo" data-indice="1">1</span>
+                <span class="passo-linha"></span>
+                <span class="passo-circulo" data-indice="2">2</span>
+                <span class="passo-linha"></span>
+                <span class="passo-circulo" data-indice="3">3</span>
             </div>
-        </form>
+
+            <form class="auth-formulario" id="formulario-passo1" novalidate>
+                <div class="campo-auth">
+                    <i class="fa-solid fa-user campo-auth-icone"></i>
+                    <input type="text" id="cadastro-nome" placeholder="Nome completo" required>
+                </div>
+
+                <div class="campo-auth campo-telefone">
+                    <i class="fa-solid fa-phone campo-auth-icone"></i>
+                    <span class="prefixo-telefone">🇦🇴 +244</span>
+                    <input type="tel" id="cadastro-telefone" placeholder="Telefone" required>
+                </div>
+
+                <div class="campo-auth">
+                    <i class="fa-solid fa-envelope campo-auth-icone"></i>
+                    <input type="email" id="cadastro-email" placeholder="E-mail" required>
+                </div>
+
+                <div class="campo-auth">
+                    <i class="fa-solid fa-lock campo-auth-icone"></i>
+                    <input type="password" id="cadastro-senha" placeholder="Senha" required>
+                    <button type="button" class="botao-olho" data-alvo="cadastro-senha" aria-label="Mostrar senha">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                </div>
+                <span class="dica-campo">A senha deve ter pelo menos 6 caracteres com letras e números.</span>
+
+                <span class="auth-erro" id="erro-passo1" hidden></span>
+
+                <button type="submit" class="botao-auth-primario">
+                    <span>Continuar</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <span class="cadastro-rodape-passo">Passo 1 de 3</span>
+        </section>
+
+        <!-- ===== Passo 2 ===== -->
+        <section class="tela-cadastro" data-passo="2">
+            <div class="cadastro-topo">
+                <button class="botao-voltar-cadastro" id="voltar-passo2" aria-label="Voltar">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+
+            <h1 class="cadastro-titulo">Criar conta</h1>
+            <p class="cadastro-subtitulo">Agora, algumas informações pessoais.</p>
+
+            <div class="progresso-passos">
+                <span class="passo-circulo concluido" data-indice="1">1</span>
+                <span class="passo-linha"></span>
+                <span class="passo-circulo ativo" data-indice="2">2</span>
+                <span class="passo-linha"></span>
+                <span class="passo-circulo" data-indice="3">3</span>
+            </div>
+
+            <form class="auth-formulario" id="formulario-passo2" novalidate>
+                <div class="campo-auth">
+                    <i class="fa-regular fa-calendar campo-auth-icone"></i>
+                    <input type="date" id="cadastro-data-nascimento" required>
+                </div>
+
+                <div class="campo-auth">
+                    <i class="fa-solid fa-venus-mars campo-auth-icone"></i>
+                    <select id="cadastro-sexo">
+                        <option value="">Sexo (opcional)</option>
+                        <option value="feminino">Feminino</option>
+                        <option value="masculino">Masculino</option>
+                        <option value="outro">Outro</option>
+                        <option value="nao-dizer">Prefiro não dizer</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down seta-select"></i>
+                </div>
+
+                <div class="campo-auth">
+                    <i class="fa-solid fa-location-dot campo-auth-icone"></i>
+                    <select id="cadastro-provincia" required>
+                        <option value="">Província</option>
+                        <option value="huambo" selected>Huambo</option>
+                        <option value="luanda">Luanda</option>
+                        <option value="benguela">Benguela</option>
+                        <option value="huila">Huíla</option>
+                        <option value="bie">Bié</option>
+                        <option value="malanje">Malanje</option>
+                        <option value="uige">Uíge</option>
+                        <option value="cabinda">Cabinda</option>
+                        <option value="cunene">Cunene</option>
+                        <option value="cuando-cubango">Cuando Cubango</option>
+                        <option value="cuanza-norte">Cuanza Norte</option>
+                        <option value="cuanza-sul">Cuanza Sul</option>
+                        <option value="lunda-norte">Lunda Norte</option>
+                        <option value="lunda-sul">Lunda Sul</option>
+                        <option value="moxico">Moxico</option>
+                        <option value="namibe">Namibe</option>
+                        <option value="zaire">Zaire</option>
+                        <option value="bengo">Bengo</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down seta-select"></i>
+                </div>
+
+                <div class="campo-auth">
+                    <i class="fa-solid fa-map campo-auth-icone"></i>
+                    <input type="text" id="cadastro-municipio" placeholder="Município" required>
+                </div>
+
+                <span class="auth-erro" id="erro-passo2" hidden></span>
+
+                <button type="submit" class="botao-auth-primario">
+                    <span>Continuar</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <span class="cadastro-rodape-passo">Passo 2 de 3</span>
+        </section>
+
+        <!-- ===== Passo 3 ===== -->
+        <section class="tela-cadastro" data-passo="3">
+            <div class="cadastro-topo">
+                <button class="botao-voltar-cadastro" id="voltar-passo3" aria-label="Voltar">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+
+            <h1 class="cadastro-titulo">Criar conta</h1>
+            <p class="cadastro-subtitulo">Quase lá! Revise e confirme para criar sua conta.</p>
+
+            <div class="progresso-passos">
+                <span class="passo-circulo concluido" data-indice="1">1</span>
+                <span class="passo-linha concluida"></span>
+                <span class="passo-circulo concluido" data-indice="2">2</span>
+                <span class="passo-linha"></span>
+                <span class="passo-circulo ativo" data-indice="3">3</span>
+            </div>
+
+            <p class="termos-intro">Ao criar sua conta, você concorda com:</p>
+
+            <div class="lista-termos">
+                <label class="item-termo">
+                    <input type="checkbox" class="checkbox-termo" id="aceitar-termos">
+                    <span class="texto-termo">Li e aceito os <a href="#">Termos de Uso <i class="fa-solid fa-chevron-right"></i></a></span>
+                </label>
+
+                <label class="item-termo">
+                    <input type="checkbox" class="checkbox-termo" id="aceitar-privacidade">
+                    <span class="texto-termo">Li e aceito a <a href="#">Política de Privacidade <i class="fa-solid fa-chevron-right"></i></a></span>
+                </label>
+
+                <label class="item-termo">
+                    <input type="checkbox" class="checkbox-termo" id="aceitar-novidades" checked>
+                    <span class="texto-termo-secundario">Quero receber novidades e promoções do meLeva.</span>
+                </label>
+            </div>
+
+            <span class="auth-erro" id="erro-passo3" hidden></span>
+
+            <button type="button" class="botao-auth-primario" id="botao-criar-conta" disabled>
+                <span>Criar conta</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <span class="cadastro-rodape-passo">Passo 3 de 3</span>
+        </section>
+
+        <!-- ===== Sucesso ===== -->
+        <section class="tela-cadastro" data-passo="sucesso">
+            <div class="sucesso-icone-wrap">
+                <i class="fa-solid fa-circle-check sucesso-icone"></i>
+            </div>
+
+            <h1 class="cadastro-titulo texto-centro">Conta criada com sucesso! 🎉</h1>
+            <p class="cadastro-subtitulo texto-centro">Agora você faz parte do meLeva. Como deseja continuar?</p>
+
+            <div class="cartao-promo-estudante">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <p>Verifique sua conta como estudante e desbloqueie descontos exclusivos no Plano Estudante.</p>
+            </div>
+
+            <button class="botao-auth-primario" id="botao-verificar-agora">
+                <span>Verificar agora</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <button class="botao-auth-secundario" id="botao-fazer-depois">
+                <span>Fazer depois</span>
+            </button>
+        </section>
+
     </main>
+
+    <script src="SRC/scripts/autenticacao.js"></script>
 </body>
 </html>

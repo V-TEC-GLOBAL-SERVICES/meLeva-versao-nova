@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const confirmou = confirm('Tem a certeza que deseja sair da sua conta?');
     if (confirmou) {
       localStorage.removeItem(CHAVE_ARMAZENAMENTO);
-      window.location.href = 'login.html';
+      window.location.href = 'index.html';
     }
   });
 
