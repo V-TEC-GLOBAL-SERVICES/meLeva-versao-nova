@@ -45,7 +45,7 @@
             </div>
         </section>
 
-        <!-- Trip stats -->
+        <!-- Trip stats (sem preço — cada plano tem a sua própria lógica de preço) -->
         <div class="trip-stats">
             <div class="stat">
                 <i class="fa-solid fa-route stat-icon"></i>
@@ -61,90 +61,94 @@
                     <span class="stat-value" id="stat-time">12 min</span>
                 </div>
             </div>
-            <div class="stat">
-                <i class="fa-solid fa-wallet stat-icon"></i>
-                <div class="stat-text">
-                    <span class="stat-label">Preço estimado</span>
-                    <span class="stat-value" id="stat-price">A partir de 2.800 Kz</span>
-                </div>
-            </div>
-            <i class="fa-regular fa-circle-question info-icon"></i>
         </div>
 
         <h2>Escolha o seu plano</h2>
-            <div class="card-itens">
-                <div class="card-item selecionado">
-                    <i class="fa-solid fa-graduation-cap icon"></i>
-                    <div class="card-info">
-                        <h3>meLeva Estudante</h3>
-                        <span>Exclusivo para estudantes</span>
-                        <div class="type-viagem">
-                            <i class="fa-solid fa-users icon-2"></i>
-                            <span>Viagem partilhada</span>
-                        </div>
-                    </div>
-                    <div class="card-price">
-                        <span>2.500 Kz</span>
-                        <i class="fa-solid fa-circle-check icon-1"></i>
+        <div class="card-itens">
+
+            <div class="card-item selecionado" data-plano="estudante" data-preco="2500" tabindex="0">
+                <i class="fa-solid fa-graduation-cap icon"></i>
+                <div class="card-info">
+                    <h3>meLeva Estudante</h3>
+                    <span>Exclusivo para estudantes</span>
+                    <div class="type-viagem">
+                        <i class="fa-solid fa-users icon-2"></i>
+                        <span>Viagem partilhada</span>
                     </div>
                 </div>
-
-                <div class="card-item">
-                    <i class="fa-solid fa-leaf icon"></i>
-                    <div class="card-info">
-                        <h3>meLeva Econômico</h3>
-                        <span>Melhor custo-benefício</span>
-                        <div class="type-viagem">
-                            <i class="fa-solid fa-users icon-2"></i>
-                            <span>Viagem partilhada</span>
-                        </div>
-                    </div>
-                    <div class="card-price">
-                        <span>1.500 Kz</span>
-                        <i class="fa-solid fa-circle-check icon-1"></i>
-                    </div>
+                <div class="card-price">
+                    <span>2.500 Kz</span>
+                    <i class="fa-solid fa-circle-check icon-1"></i>
                 </div>
-
-                <div class="card-item">
-                    <i class="fa-solid fa-car icon"></i>
-                    <div class="card-info">
-                        <h3>meLeva Conforto</h3>
-                        <span>Mais conforto e comodidade</span>
-                        <div class="type-viagem">
-                            <i class="fa-solid fa-user icon-2"></i>
-                            <span>Viagem privada</span>
-                        </div>
-                    </div>
-                    <div class="card-price">
-                        <span>5.500 Kz</span>
-                        <i class="fa-solid fa-circle-check icon-1"></i>
-                    </div>
-                </div>
-
             </div>
-            <div class="barra-pagamento">
-                <div class="info">
-                    <i class="fa-solid fa-wallet b-icon"></i>
-                    <div class="pagamento-info">
-                        <h3>Método de pagamento</h3>
-                        <span>Dinheiro</span>
+
+            <!-- Aviso de verificação de estudante (visível apenas se a conta ainda não foi verificada) -->
+            <div class="aviso-verificacao" id="aviso-verificacao-estudante">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <div class="aviso-verificacao-texto">
+                    <p>Verifique a sua conta como estudante para desbloquear este plano exclusivo.</p>
+                </div>
+                <a href="verificacao-estudante.html" class="aviso-verificacao-botao">Verificar</a>
+            </div>
+
+            <div class="card-item" data-plano="economico" data-preco="1500" tabindex="0">
+                <i class="fa-solid fa-leaf icon"></i>
+                <div class="card-info">
+                    <h3>meLeva Econômico</h3>
+                    <span>Melhor custo-benefício</span>
+                    <div class="type-viagem">
+                        <i class="fa-solid fa-users icon-2"></i>
+                        <span>Viagem partilhada</span>
                     </div>
                 </div>
-                
-                <button class="alterar">
-                    <span class="seta-pagamento">Alterar</span>
-                    <i class="fa-solid fa-chevron-right seta-pagamento"></i>
-                </button>
+                <div class="card-price">
+                    <span>1.500 Kz</span>
+                    <i class="fa-solid fa-circle-check icon-1"></i>
+                </div>
             </div>
-    
-            <button class="confirma-btn" id="confirmac-btn">
-                <span>Confirmar pedido</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#0b0d10" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+            <div class="card-item" data-plano="conforto" tabindex="0">
+                <i class="fa-solid fa-car icon"></i>
+                <div class="card-info">
+                    <h3>meLeva Conforto</h3>
+                    <span>Mais conforto e comodidade</span>
+                    <div class="type-viagem">
+                        <i class="fa-solid fa-user icon-2"></i>
+                        <span>Viagem privada</span>
+                    </div>
+                </div>
+                <div class="card-price">
+                    <span id="preco-conforto">Calculando...</span>
+                    <i class="fa-solid fa-circle-check icon-1"></i>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="barra-pagamento">
+            <div class="info">
+                <i class="fa-solid fa-wallet b-icon"></i>
+                <div class="pagamento-info">
+                    <h3>Método de pagamento</h3>
+                    <span>Dinheiro</span>
+                </div>
+            </div>
+
+            <button class="alterar">
+                <span class="seta-pagamento">Alterar</span>
+                <i class="fa-solid fa-chevron-right seta-pagamento"></i>
             </button>
+        </div>
+
+        <span class="erro-plano" id="erro-plano" hidden></span>
+
+        <button class="confirma-btn" id="confirmac-btn">
+            <span>Confirmar pedido</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#0b0d10" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
     </main>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="SRC/scripts/script-solicitar/script.js"></script>
-    <script src="SRC/scripts/script-solicitar/maps.js"></script>
+    <script src="SRC/scripts/escolher-plano/script.js"></script>
 </body>
 </html>

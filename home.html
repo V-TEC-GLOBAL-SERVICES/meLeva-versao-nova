@@ -138,20 +138,25 @@
     <!-- Mapa -->
         <div class="map-wrap">
             <div id="map"></div>
-    
+
             <button class="locate-pill" id="use-current-location">
             <span class="dot-icon">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#5dd428" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#5dd428" stroke-width="2" stroke-linecap="round"/></svg>
             </span>
             <span>Usar a minha<br>localização atual</span>
             </button>
-    
+
             <button class="locate-fab" id="recenter-btn" aria-label="Centralizar mapa">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="#5dd428" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="#5dd428" stroke-width="2" stroke-linecap="round"/></svg>
             </button>
+
+            <a href="solicitar-v.html" class="fab-solicitar" id="fab-solicitar">
+                <i class="fa-solid fa-location-arrow"></i>
+                <span>Solicitar viagem</span>
+            </a>
         </div>
     </main>
-    
+
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="SRC/scripts/menu-lateral.js"></script>
     <script src="SRC/scripts/maps.js"></script>

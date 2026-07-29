@@ -5,6 +5,7 @@ html, body{
   min-height: 100%;
 }
 
+*{ box-sizing: border-box; }
 
 .container{
   width: 100%;
@@ -25,25 +26,18 @@ html, body{
   gap: clamp(10px, 3vw, 14px);
   padding: clamp(12px, 4vw, 18px) clamp(12px, 4vw, 20px) clamp(8px, 2vw, 12px);
 }
-
-.topbar > div{
-  flex: 1;
-  min-width: 0;
-}
-
+.topbar > div{ flex: 1; min-width: 0; }
 .topbar .title{
   font-size: clamp(18px, 5vw, 22px);
   font-weight: 600;
   letter-spacing: -0.2px;
 }
-
 .topbar span{
   font-size: clamp(11.5px, 3vw, 13px);
   color: var(--color-gray);
   display: block;
   margin-top: 2px;
 }
-
 .icon-btn{
   background: transparent;
   border: none;
@@ -57,7 +51,6 @@ html, body{
   cursor: pointer;
   border-radius: 50%;
   transition: background .15s ease;
-  text-decoration: none;
 }
 .icon-btn:hover{ background: var(--color-gray-transp); }
 
@@ -101,7 +94,6 @@ html, body{
   z-index: 500;
   pointer-events: none;
 }
-
 .rota-pill{
   background: color-mix(in srgb, var(--color-escuro-n) 92%, transparent 8%);
   border: 1px solid var(--color-gray-transp);
@@ -112,11 +104,8 @@ html, body{
   gap: 2px;
   max-width: 48%;
   backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
-
 .destino-pill{ align-items: flex-end; text-align: right; }
-
 .rota-label{
   font-size: 11px;
   font-weight: 600;
@@ -135,32 +124,19 @@ html, body{
 .trip-stats{
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: clamp(28px, 8vw, 40px);
   background: var(--color-escuro-n);
   border-radius: 14px;
   margin: clamp(10px, 3vw, 14px) clamp(10px, 3vw, 16px) 0;
   padding: clamp(10px, 3vw, 14px);
-  position: relative;
-  gap: 6px;
 }
-.stat{
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: 1;
-  min-width: 0;
-}
+.stat{ display: flex; align-items: center; gap: 8px; }
 .stat-icon{
   color: var(--color-green-cl);
   font-size: clamp(14px, 3vw, 16px);
   flex-shrink: 0;
 }
-.stat-text{
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
+.stat-text{ display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .stat-label{
   font-size: clamp(10px, 2.5vw, 11.5px);
   color: var(--color-gray);
@@ -171,15 +147,6 @@ html, body{
   font-weight: 600;
   color: var(--color-white);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.info-icon{
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  color: var(--color-gray);
-  font-size: 13px;
 }
 
 h2{
@@ -203,10 +170,11 @@ h2{
     padding: clamp(10px, 3vw, 14px);
     margin: 0;
     border-radius: 14px;
-    border: 1px solid transparent;
+    border: 1.5px solid transparent;
     cursor: pointer;
     transition: border-color .2s ease, background .2s ease;
 }
+.card-item:hover{ border-color: var(--color-gray-transp); }
 
 .card-item.selecionado{
     border-color: var(--color-green-cl);
@@ -230,7 +198,6 @@ h2{
     flex: 1;
     min-width: 0;
 }
-
 .card-info h3{
     font-size: clamp(14px, 3.5vw, 16px);
     white-space: nowrap;
@@ -252,12 +219,7 @@ h2{
     color: var(--color-gray);
     flex-shrink: 0;
 }
-
-.card-item .type-viagem{
-    display: flex;
-    align-items: center;
-    gap: 4px;
-}
+.card-item .type-viagem{ display: flex; align-items: center; gap: 4px; }
 .card-item .type-viagem span{
     font-size: clamp(10.5px, 2.6vw, 12px);
     color: var(--color-gray);
@@ -271,59 +233,77 @@ h2{
     gap: 4px;
     flex-shrink: 0;
 }
-
 .card-price span{
     font-size: clamp(13px, 3.2vw, 15px);
     font-weight: 600;
     color: var(--color-green-cl);
     white-space: nowrap;
 }
-
 .card-price .icon-1{
     display: flex;
     align-items: center;
     font-size: clamp(1rem, 3vw, 1.1rem);
     color: var(--color-gray-transp);
 }
+.card-item.selecionado .icon-1{ color: var(--color-green-cl); }
 
-.card-item.selecionado .icon-1{
+/* Card bloqueado (estudante não verificado tentando confirmar) */
+.card-item.bloqueado{
+    opacity: 0.6;
+}
+
+/* Aviso de verificação de estudante */
+.aviso-verificacao{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--color-green-select);
+    border: 1px solid var(--color-green-cl);
+    border-radius: 12px;
+    padding: clamp(10px, 3vw, 13px);
+    margin-top: -2px;
+}
+.aviso-verificacao.oculto{ display: none; }
+.aviso-verificacao.destaque{
+    animation: aviso-piscar 0.5s ease 2;
+}
+@keyframes aviso-piscar{
+    0%, 100%{ box-shadow: none; }
+    50%{ box-shadow: 0 0 0 4px rgba(93,212,40,0.35); }
+}
+.aviso-verificacao i{
     color: var(--color-green-cl);
+    font-size: clamp(18px, 4vw, 22px);
+    flex-shrink: 0;
+}
+.aviso-verificacao-texto{ flex: 1; min-width: 0; }
+.aviso-verificacao-texto p{
+    font-size: clamp(11.5px, 2.8vw, 13px);
+    color: var(--color-white);
+    line-height: 1.4;
+}
+.aviso-verificacao-botao{
+    flex-shrink: 0;
+    background: var(--color-green-cl);
+    color: var(--color-escuro);
+    text-decoration: none;
+    font-size: clamp(11.5px, 2.7vw, 13px);
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 20px;
 }
 
 .barra-pagamento{
     display: flex;
-    align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin: clamp(6px, 2vw, 10px) clamp(8px, 3vw, 12px) 0;
-    padding: clamp(10px, 3vw, 14px);
-    background: var(--color-escuro-n);
-    border-radius: 14px;
+    padding: 10px 16px;
+    margin-top: 4px;
 }
-
-.barra-pagamento .info{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-}
-
-.pagamento-info{
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
-}
-
-.pagamento-info h3{
-    font-size: clamp(12.5px, 3vw, 14px);
-    font-weight: 500;
-}
-
-.pagamento-info span{
-    font-size: clamp(11px, 2.8vw, 12px);
-    color: var(--color-gray);
-}
+.barra-pagamento .info{ display: flex; align-items: center; gap: 10px; }
+.pagamento-info{ display: flex; flex-direction: column; gap: 2px; }
+.pagamento-info h3{ font-size: 14px; font-weight: 500; }
+.pagamento-info span{ font-size: 12px; color: var(--color-gray); }
 .b-icon{
     display: flex;
     align-items: center;
@@ -331,12 +311,10 @@ h2{
     font-size: 1.1rem;
     width: 34px;
     height: 34px;
-    flex-shrink: 0;
     border-radius: 50%;
     background: var(--color-green-select);
     color: var(--color-green-cl);
 }
-
 .alterar{
     display: flex;
     align-items: center;
@@ -344,12 +322,16 @@ h2{
     background: transparent;
     border: none;
     cursor: pointer;
-    flex-shrink: 0;
 }
+.alterar .seta-pagamento{ font-size: 12px; color: var(--color-green-cl); }
 
-.alterar .seta-pagamento{
-    font-size: 12px;
-    color: var(--color-green-cl);
+.erro-plano{
+  display: block;
+  color: #ef4444;
+  font-size: 12.5px;
+  text-align: center;
+  padding: 0 16px;
+  margin-top: 8px;
 }
 
 .confirma-btn{
@@ -363,65 +345,35 @@ h2{
   border: none;
   border-radius: 30px;
   padding: clamp(14px, 3.5vw, 17px) 0;
+  font-size: clamp(14.5px, 3.5vw, 16.5px);
+  font-weight: 700;
+  color: var(--color-escuro);
   cursor: pointer;
 }
 
-.confirma-btn span{
-  font-size: clamp(15px, 3.5vw, 17px);
-  font-weight: 600;
-  color: var(--color-escuro);
+.leaflet-control-attribution{
+  background: rgba(0, 0, 0, 0.4) !important;
+  color: var(--color-gray) !important;
+  font-size: 9px !important;
 }
-
-@media (min-width: 375px) {
-  .rota-valor{ max-width: 160px; }
-}
+.leaflet-control-attribution a{ color: var(--color-gray) !important; }
+.leaflet-control-zoom{ display: none; }
 
 @media (min-width: 500px) {
-  .container{ 
-    max-width: 560px; 
-}
-  .map-wrap{ 
-    height: clamp(240px, 40vh, 360px); 
-}
-  h2{ 
-    font-size: 17px; 
-}
+  .container{ max-width: 560px; }
+  .map-wrap{ height: clamp(240px, 40vh, 360px); }
+  h2{ font-size: 17px; }
 }
 
 @media (min-width: 768px) {
-  .container{ 
-    max-width: 768px; 
-}
-  .map-wrap{ 
-    height: clamp(280px, 42vh, 400px); 
-    margin: 0 20px; 
-}
-  .topbar{ 
-    padding: 20px 22px 14px; 
-}
-  .topbar .title{ 
-    font-size: 24px; 
-}
-  h2{ 
-    font-size: 18px; 
-    padding: 16px 20px 0; 
-}
-  .card-itens{ 
-    padding: 12px 16px; 
-    gap: 14px; 
-}
-  .card-item{ 
-    padding: 16px; 
-}
-  .card-info h3{ 
-    font-size: 17px; 
-}
-  .barra-pagamento{ 
-    margin: 10px 16px 0; 
-    padding: 16px; 
-}
-  .confirma-btn{ 
-    font-size: 17.5px; 
-    padding: 18px 0; 
-}
+  .container{ max-width: 768px; }
+  .map-wrap{ height: clamp(280px, 42vh, 400px); margin: 0 20px; }
+  .topbar{ padding: 20px 22px 14px; }
+  .topbar .title{ font-size: 24px; }
+  h2{ font-size: 18px; padding: 16px 20px 0; }
+  .card-itens{ padding: 12px 16px; gap: 14px; }
+  .card-item{ padding: 16px; }
+  .card-info h3{ font-size: 17px; }
+  .barra-pagamento{ margin: 10px 16px 0; padding: 16px; }
+  .confirma-btn{ font-size: 17.5px; padding: 18px 0; }
 }
