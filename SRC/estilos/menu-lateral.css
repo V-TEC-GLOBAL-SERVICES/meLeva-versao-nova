@@ -21,7 +21,7 @@
     transform: translateX(0);
 }
 
-.sobreposicao{
+#sobreposicao-menu{
     position: fixed;
     inset: 0;
 
@@ -29,15 +29,17 @@
 
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
 
     transition: .3s ease;
 
     z-index: 1000;
 }
 
-.sobreposicao.ativo{
+#sobreposicao-menu.ativo{
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
 }
 
 #menu-lateral-conteudo{

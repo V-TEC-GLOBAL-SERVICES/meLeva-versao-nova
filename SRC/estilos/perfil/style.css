@@ -193,6 +193,7 @@
   color: var(--color-white);
   cursor: pointer;
   text-align: left;
+  text-decoration: none;
 }
 .perfil-opcao:last-child{ border-bottom: none; }
 
