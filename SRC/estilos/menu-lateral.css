@@ -52,6 +52,7 @@
     align-items: center;
     gap: 15px;
     margin-bottom: 24px;
+    text-decoration: none;
 }
 
 #utilizador-avatar{
