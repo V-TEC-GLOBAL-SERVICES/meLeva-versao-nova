@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="SRC/estilos/verificacao-estudante/style.css">
+    <link rel="stylesheet" href="SRC/estilos/import.css">
+    <title>Verificação de estudante</title>
+</head>
+<body>
+    <main class="pagina-verificacao">
+
+        <!-- Topo -->
+        <section class="topo-verificacao">
+            <a href="perfil.html" class="botao-voltar" aria-label="Voltar">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="topo-verificacao-textos">
+                <h1>Verificar conta como estudante</h1>
+                <span>Desbloqueie o Plano Estudante com descontos exclusivos.</span>
+            </div>
+        </section>
+
+        <!-- Estado atual da verificação -->
+        <div class="estado-verificacao estado-nao-verificado" id="estado-verificacao">
+            <i class="fa-solid fa-circle-info"></i>
+            <div class="estado-verificacao-texto">
+                <span class="estado-verificacao-titulo">Ainda não verificado</span>
+                <span class="estado-verificacao-descricao">Preencha o formulário abaixo para solicitar a verificação.</span>
+            </div>
+        </div>
+
+        <!-- Benefício -->
+        <div class="cartao-beneficio">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <div class="cartao-beneficio-texto">
+                <h3>Plano Estudante</h3>
+                <p>Viagens partilhadas com preços fixos e reduzidos, exclusivas para estudantes verificados.</p>
+            </div>
+        </div>
+
+        <form class="formulario-verificacao" novalidate>
+
+            <h2 class="titulo-secao">Dados académicos</h2>
+
+            <div class="campo">
+                <label for="instituicao">Instituição de ensino</label>
+                <div class="campo-input">
+                    <i class="fa-solid fa-school"></i>
+                    <input type="text" id="instituicao" name="instituicao" placeholder="Ex: Universidade José Eduardo dos Santos" required>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="curso">Curso</label>
+                <div class="campo-input">
+                    <i class="fa-solid fa-book"></i>
+                    <input type="text" id="curso" name="curso" placeholder="Ex: Engenharia Informática" required>
+                </div>
+            </div>
+
+            <div class="linha-dupla">
+                <div class="campo">
+                    <label for="ano">Ano / Frequência</label>
+                    <div class="campo-input">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <input type="text" id="ano" name="ano" placeholder="Ex: 2º ano" required>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="numero-estudante">Número de estudante</label>
+                    <div class="campo-input">
+                        <i class="fa-solid fa-id-card"></i>
+                        <input type="text" id="numero-estudante" name="numero-estudante" placeholder="Opcional">
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="titulo-secao">Comprovativo</h2>
+            <p class="descricao-secao">Envie pelo menos um dos documentos abaixo para comprovar que é estudante.</p>
+
+            <div class="grade-documentos">
+
+                <label class="cartao-upload" for="upload-declaracao">
+                    <input type="file" id="upload-declaracao" name="upload-declaracao" accept="image/*,.pdf" hidden>
+                    <div class="cartao-upload-icone">
+                        <i class="fa-solid fa-file-lines"></i>
+                    </div>
+                    <span class="cartao-upload-titulo">Declaração da instituição</span>
+                    <span class="cartao-upload-descricao">Comprovativo de matrícula ou declaração emitida pela instituição</span>
+                    <span class="cartao-upload-nome-arquivo">Nenhum arquivo selecionado</span>
+                    <span class="cartao-upload-botao">
+                        <i class="fa-solid fa-upload"></i>
+                        Selecionar arquivo
+                    </span>
+                </label>
+
+                <label class="cartao-upload" for="upload-cartao">
+                    <input type="file" id="upload-cartao" name="upload-cartao" accept="image/*,.pdf" hidden>
+                    <div class="cartao-upload-icone">
+                        <i class="fa-solid fa-id-card-clip"></i>
+                    </div>
+                    <span class="cartao-upload-titulo">Cartão de estudante</span>
+                    <span class="cartao-upload-descricao">Frente do cartão com foto, nome e instituição visíveis</span>
+                    <span class="cartao-upload-nome-arquivo">Nenhum arquivo selecionado</span>
+                    <span class="cartao-upload-botao">
+                        <i class="fa-solid fa-upload"></i>
+                        Selecionar arquivo
+                    </span>
+                </label>
+
+            </div>
+
+            <div class="aviso-validade">
+                <i class="fa-solid fa-clock-rotate-left"></i>
+                <p>A verificação tem validade de <strong>12 meses</strong>. Perto do vencimento, vamos avisá-lo para enviar um novo comprovativo.</p>
+            </div>
+
+            <button type="submit" class="botao-enviar-verificacao">
+                <span>Enviar para análise</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+        </form>
+
+    </main>
+</body>
+</html>

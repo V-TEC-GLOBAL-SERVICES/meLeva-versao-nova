@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="SRC/estilos/notificacao/style.css">
+    <link rel="stylesheet" href="SRC/estilos/import.css">
+    <title>Notificações</title>
+</head>
+<body>
+    <main class="pagina-notificacoes">
+
+        <!-- Topo -->
+        <section class="topo-notificacoes">
+            <a href="home.html" class="botao-voltar" aria-label="Voltar">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="topo-notificacoes-textos">
+                <h1>Notificações</h1>
+                <span>Fique por dentro das suas viagens e novidades.</span>
+            </div>
+            <button class="botao-marcar-lidas" id="botao-marcar-lidas" title="Marcar todas como lidas">
+                <i class="fa-solid fa-check-double"></i>
+            </button>
+        </section>
+
+        <!-- Abas de filtro -->
+        <div class="abas-notificacoes">
+            <button class="aba-notificacao ativa" data-filtro="todas">Todas</button>
+            <button class="aba-notificacao" data-filtro="nao-lidas">Não lidas</button>
+        </div>
+
+        <!-- Lista de notificações -->
+        <div class="lista-notificacoes" id="lista-notificacoes">
+
+            <div class="notificacao-item nao-lida" data-lida="false">
+                <div class="notificacao-icone icone-viagem">
+                    <i class="fa-solid fa-car"></i>
+                </div>
+                <div class="notificacao-conteudo">
+                    <div class="notificacao-linha-topo">
+                        <span class="notificacao-titulo">O seu motorista chegou</span>
+                        <span class="notificacao-tempo">5 min</span>
+                    </div>
+                    <p class="notificacao-mensagem">João Manuel está à sua espera em Shopping Fortaleza.</p>
+                </div>
+                <span class="notificacao-ponto"></span>
+            </div>
+
+            <div class="notificacao-item nao-lida" data-lida="false">
+                <div class="notificacao-icone icone-promocao">
+                    <i class="fa-solid fa-tags"></i>
+                </div>
+                <div class="notificacao-conteudo">
+                    <div class="notificacao-linha-topo">
+                        <span class="notificacao-titulo">Promoção: 15% OFF</span>
+                        <span class="notificacao-tempo">Agora</span>
+                    </div>
+                    <p class="notificacao-mensagem">Desconto especial no Plano Estudante esta semana.</p>
+                </div>
+                <span class="notificacao-ponto"></span>
+            </div>
+
+            <div class="notificacao-item nao-lida" data-lida="false">
+                <div class="notificacao-icone icone-sistema">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="notificacao-conteudo">
+                    <div class="notificacao-linha-topo">
+                        <span class="notificacao-titulo">Verificação em análise</span>
+                        <span class="notificacao-tempo">2 h</span>
+                    </div>
+                    <p class="notificacao-mensagem">A sua verificação de estudante está a ser analisada pela nossa equipa.</p>
+                </div>
+                <span class="notificacao-ponto"></span>
+            </div>
+
+            <div class="notificacao-item" data-lida="true">
+                <div class="notificacao-icone icone-carteira">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <div class="notificacao-conteudo">
+                    <div class="notificacao-linha-topo">
+                        <span class="notificacao-titulo">Pagamento confirmado</span>
+                        <span class="notificacao-tempo">Ontem</span>
+                    </div>
+                    <p class="notificacao-mensagem">O seu depósito de 10.000 Kz via Multicaixa foi confirmado.</p>
+                </div>
+            </div>
+
+            <div class="notificacao-item" data-lida="true">
+                <div class="notificacao-icone icone-sistema">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <div class="notificacao-conteudo">
+                    <div class="notificacao-linha-topo">
+                        <span class="notificacao-titulo">Verificação prestes a expirar</span>
+                        <span class="notificacao-tempo">3 dias</span>
+                    </div>
+                    <p class="notificacao-mensagem">Envie um novo comprovativo para continuar a usar o Plano Estudante.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Estado vazio -->
+        <div class="estado-vazio-notificacoes" id="estado-vazio-notificacoes" hidden>
+            <i class="fa-solid fa-bell-slash"></i>
+            <p>Nenhuma notificação por aqui</p>
+            <span>Quando houver novidades sobre as suas viagens, elas aparecem aqui.</span>
+        </div>
+
+    </main>
+
+    <script src="SRC/scripts/notificacao/notificacao.js"></script>
+</body>
+</html>

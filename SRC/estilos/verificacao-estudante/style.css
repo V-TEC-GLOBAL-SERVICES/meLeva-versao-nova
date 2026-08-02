@@ -1,0 +1,321 @@
+html, body{
+  background: var(--color-escuro);
+  color: var(--color-white);
+  font-family: var(--font-principal), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100%;
+}
+
+*{ box-sizing: border-box; }
+
+.pagina-verificacao{
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 3.5vw, 18px);
+  padding: clamp(16px, 4vw, 22px) clamp(14px, 4vw, 18px) clamp(32px, 8vw, 48px);
+  background: var(--color-escuro);
+}
+
+/* ===== Topo ===== */
+.topo-verificacao{
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.botao-voltar{
+  background: transparent;
+  border: none;
+  color: var(--color-white);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  text-decoration: none;
+  flex-shrink: 0;
+  margin-left: -8px;
+  margin-top: 2px;
+}
+.botao-voltar:hover{ background: var(--color-gray-transp); }
+
+.topo-verificacao-textos{ flex: 1; min-width: 0; }
+.topo-verificacao-textos h1{
+  font-size: clamp(18px, 4.5vw, 22px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+.topo-verificacao-textos span{
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(12px, 2.8vw, 13.5px);
+  color: var(--color-gray);
+}
+
+/* ===== Estado da verificação ===== */
+.estado-verificacao{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: var(--radius-md);
+  padding: clamp(12px, 3vw, 15px);
+  border: 1px solid transparent;
+}
+.estado-verificacao i{ font-size: clamp(18px, 4vw, 22px); flex-shrink: 0; }
+.estado-verificacao-texto{ display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.estado-verificacao-titulo{
+  font-size: clamp(13px, 3vw, 14.5px);
+  font-weight: 700;
+}
+.estado-verificacao-descricao{
+  font-size: clamp(11.5px, 2.7vw, 13px);
+  color: var(--color-gray);
+  line-height: 1.4;
+}
+
+/* Estado: ainda não verificado (neutro) */
+.estado-nao-verificado{
+  background: var(--field-bg);
+  border-color: var(--divider);
+}
+.estado-nao-verificado i{ color: var(--color-gray); }
+.estado-nao-verificado .estado-verificacao-titulo{ color: var(--color-white); }
+
+/* Estado: em análise (amarelo) */
+.estado-em-analise{
+  background: rgba(234, 179, 8, 0.1);
+  border-color: rgba(234, 179, 8, 0.4);
+}
+.estado-em-analise i{ color: #eab308; }
+.estado-em-analise .estado-verificacao-titulo{ color: #eab308; }
+
+/* Estado: verificado (verde da marca) */
+.estado-verificado{
+  background: var(--color-green-select);
+  border-color: var(--color-green-cl);
+}
+.estado-verificado i{ color: var(--color-green-cl); }
+.estado-verificado .estado-verificacao-titulo{ color: var(--color-green-cl); }
+
+/* ===== Cartão de benefício ===== */
+.cartao-beneficio{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--field-bg);
+  border-radius: var(--radius-md);
+  padding: clamp(14px, 3.5vw, 18px);
+}
+.cartao-beneficio > i{
+  font-size: clamp(28px, 7vw, 34px);
+  color: var(--color-green-cl);
+  flex-shrink: 0;
+}
+.cartao-beneficio-texto h3{
+  font-size: clamp(14.5px, 3.4vw, 16px);
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.cartao-beneficio-texto p{
+  font-size: clamp(11.5px, 2.7vw, 13px);
+  color: var(--color-gray);
+  line-height: 1.4;
+}
+
+/* ===== Formulário ===== */
+.formulario-verificacao{
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2.5vw, 14px);
+}
+
+.titulo-secao{
+  font-size: clamp(14px, 3.3vw, 15.5px);
+  font-weight: 700;
+  margin-top: clamp(6px, 1.5vw, 10px);
+}
+.descricao-secao{
+  font-size: clamp(11.5px, 2.7vw, 13px);
+  color: var(--color-gray);
+  margin-top: -6px;
+  line-height: 1.4;
+}
+
+.campo{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.campo label{
+  font-size: clamp(11px, 2.6vw, 12px);
+  color: var(--color-gray);
+}
+
+.campo-input{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--field-bg);
+  border: 1px solid var(--divider);
+  border-radius: 12px;
+  padding: clamp(11px, 2.8vw, 13px) clamp(12px, 3vw, 14px);
+  transition: border-color .15s ease;
+}
+.campo-input:focus-within{ border-color: var(--color-green-cl); }
+.campo-input i{ color: var(--color-green-cl); font-size: 14px; flex-shrink: 0; width: 16px; text-align: center; }
+.campo-input input{
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--color-white);
+  font-family: inherit;
+  font-size: clamp(13px, 3vw, 14.5px);
+}
+.campo-input input::placeholder{ color: var(--color-gray); }
+
+.linha-dupla{
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, 2.5vw, 14px);
+}
+.linha-dupla .campo{
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+/* ===== Cartões de upload de documento =====
+   flex-wrap + flex-basis: se sobrar só um cartão (o outro for removido
+   do HTML), ele simplesmente ocupa o espaço todo, sem quebrar o layout. */
+.grade-documentos{
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(10px, 3vw, 14px);
+}
+
+.cartao-upload{
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  background: var(--field-bg);
+  border: 1.5px dashed var(--divider);
+  border-radius: var(--radius-md);
+  padding: clamp(18px, 4.5vw, 22px) clamp(14px, 3.5vw, 16px);
+  cursor: pointer;
+  transition: border-color .2s ease, background .2s ease;
+}
+.cartao-upload:hover{
+  border-color: var(--color-green-cl);
+  background: color-mix(in srgb, var(--field-bg) 85%, var(--color-green-cl) 15%);
+}
+
+.cartao-upload-icone{
+  width: clamp(42px, 10vw, 50px);
+  height: clamp(42px, 10vw, 50px);
+  border-radius: 50%;
+  background: var(--color-green-select);
+  color: var(--color-green-cl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(18px, 4.2vw, 22px);
+  margin-bottom: 4px;
+}
+
+.cartao-upload-titulo{
+  font-size: clamp(13px, 3vw, 14.5px);
+  font-weight: 700;
+  color: var(--color-white);
+}
+.cartao-upload-descricao{
+  font-size: clamp(11px, 2.5vw, 12px);
+  color: var(--color-gray);
+  line-height: 1.4;
+}
+.cartao-upload-nome-arquivo{
+  font-size: clamp(10.5px, 2.4vw, 11.5px);
+  color: var(--text-faint);
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+.cartao-upload-botao{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  background: var(--color-green-select);
+  color: var(--color-green-cl);
+  border-radius: 20px;
+  padding: 7px 16px;
+  font-size: clamp(11.5px, 2.7vw, 12.5px);
+  font-weight: 600;
+}
+.cartao-upload-botao i{ font-size: 11px; }
+
+/* Estado visual quando um arquivo já foi escolhido (alternar via JS com .preenchido) */
+.cartao-upload.preenchido{
+  border-style: solid;
+  border-color: var(--color-green-cl);
+}
+.cartao-upload.preenchido .cartao-upload-nome-arquivo{ color: var(--color-green-cl); }
+
+/* ===== Aviso de validade ===== */
+.aviso-validade{
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--field-bg);
+  border-radius: var(--radius-md);
+  padding: clamp(12px, 3vw, 15px);
+  margin-top: 4px;
+}
+.aviso-validade i{
+  color: var(--color-green-cl);
+  font-size: clamp(15px, 3.3vw, 17px);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.aviso-validade p{
+  font-size: clamp(11.5px, 2.7vw, 13px);
+  color: var(--color-gray);
+  line-height: 1.5;
+}
+.aviso-validade strong{ color: var(--color-white); }
+
+/* ===== Botão de envio ===== */
+.botao-enviar-verificacao{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  border: none;
+  border-radius: 30px;
+  padding: clamp(14px, 3.5vw, 17px) 0;
+  margin-top: clamp(6px, 1.5vw, 10px);
+  background: linear-gradient(90deg, var(--color-green-claro), var(--color-green-cl));
+  color: var(--color-escuro);
+  font-weight: 700;
+  font-size: clamp(14.5px, 3.3vw, 16px);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+@media (min-width: 500px) {
+  .pagina-verificacao{ max-width: 560px; }
+}
+
+@media (min-width: 768px) {
+  .pagina-verificacao{ max-width: 680px; padding-left: 24px; padding-right: 24px; }
+  .topo-verificacao-textos h1{ font-size: 24px; }
+  .cartao-upload{ flex: 1 1 260px; }
+}

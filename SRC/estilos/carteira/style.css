@@ -297,8 +297,12 @@
   font-weight: 700;
   white-space: nowrap;
 }
-.valor-saida{ color: #ef4444; }
-.valor-entrada{ color: var(--color-green-cl); }
+.valor-saida{ 
+  color: #ef4444; 
+}
+.valor-entrada{ 
+  color: var(--color-green-cl); 
+}
 
 /* ===== Estado vazio ===== */
 .estado-vazio-transacoes{
@@ -327,16 +331,38 @@
 }
 
 @media (min-width: 500px) {
-  .container{ max-width: 560px; }
-  .cartao-carteira-wrap{ max-width: 420px; }
+  .container{
+     max-width: 560px; 
+  }
+  .cartao-carteira-wrap{ 
+    max-width: 420px; 
+  }
 }
 
 @media (min-width: 768px) {
-  .container{ max-width: 768px; padding-left: 24px; padding-right: 24px; }
-  .cartao-carteira-wrap{ max-width: 520px; }
-  .cartao-saldo{ font-size: 32px; }
-  .acoes-carteira{ max-width: 500px; margin: 0 auto; width: 100%; }
-  .titulo-secao{ font-size: 17px; }
-  .abas-transacoes{ max-width: 420px; }
-  .transacao-item{ padding: 16px 18px; }
+  .container{ 
+    max-width: 768px; 
+    padding-left: 24px; 
+    padding-right: 24px; 
+  }
+  .cartao-carteira-wrap{ 
+    max-width: 520px; 
+  }
+  .cartao-saldo{ 
+    font-size: 32px; 
+  }
+  .acoes-carteira{ 
+    max-width: 500px; 
+    margin: 0 auto; 
+    width: 100%; 
+  }
+  .titulo-secao{ 
+    font-size: 17px; 
+  }
+  .abas-transacoes{ 
+    max-width: 420px; 
+  }
+  .transacao-item{ 
+    padding: 16px 18px; 
+  }
 }

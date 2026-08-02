@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="SRC/estilos/autenticacao.css">
+    <link rel="stylesheet" href="SRC/estilos/alterar-senha/style.css">
+    <link rel="stylesheet" href="SRC/estilos/import.css">
+    <title>Alterar senha</title>
+</head>
+<body>
+    <main class="pagina-auth pagina-alterar-senha">
+
+        <section class="topo-alterar-senha">
+            <a href="perfil.html" class="botao-voltar" aria-label="Voltar">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+            <div class="topo-alterar-senha-textos">
+                <h1>Alterar senha</h1>
+                <span>Mantenha a sua conta protegida com uma senha forte.</span>
+            </div>
+        </section>
+
+        <form class="auth-formulario" id="formulario-alterar-senha" novalidate>
+
+            <div class="campo-auth">
+                <i class="fa-solid fa-lock campo-auth-icone"></i>
+                <input type="password" id="senha-atual" placeholder="Senha atual" required>
+                <button type="button" class="botao-olho" data-alvo="senha-atual" aria-label="Mostrar senha">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+
+            <div class="campo-auth">
+                <i class="fa-solid fa-lock campo-auth-icone"></i>
+                <input type="password" id="nova-senha" placeholder="Nova senha" required>
+                <button type="button" class="botao-olho" data-alvo="nova-senha" aria-label="Mostrar senha">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+            <span class="dica-campo">A senha deve ter pelo menos 6 caracteres com letras e números.</span>
+
+            <div class="campo-auth">
+                <i class="fa-solid fa-lock campo-auth-icone"></i>
+                <input type="password" id="confirmar-nova-senha" placeholder="Confirmar nova senha" required>
+                <button type="button" class="botao-olho" data-alvo="confirmar-nova-senha" aria-label="Mostrar senha">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+
+            <span class="auth-erro" id="erro-alterar-senha" hidden></span>
+            <span class="auth-sucesso" id="sucesso-alterar-senha" hidden></span>
+
+            <button type="submit" class="botao-auth-primario">Guardar nova senha</button>
+        </form>
+
+    </main>
+
+    <script src="SRC/scripts/autenticacao.js"></script>
+    <script src="SRC/scripts/alterar-senha/alterar-senha.js"></script>
+</body>
+</html>

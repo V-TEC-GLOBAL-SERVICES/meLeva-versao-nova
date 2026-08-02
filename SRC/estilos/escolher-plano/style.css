@@ -5,7 +5,9 @@ html, body{
   min-height: 100%;
 }
 
-*{ box-sizing: border-box; }
+*{ 
+  box-sizing: border-box; 
+}
 
 .container{
   width: 100%;
@@ -26,7 +28,10 @@ html, body{
   gap: clamp(10px, 3vw, 14px);
   padding: clamp(12px, 4vw, 18px) clamp(12px, 4vw, 20px) clamp(8px, 2vw, 12px);
 }
-.topbar > div{ flex: 1; min-width: 0; }
+.topbar > div{ 
+  flex: 1; 
+  min-width: 0; 
+}
 .topbar .title{
   font-size: clamp(18px, 5vw, 22px);
   font-weight: 600;
@@ -52,7 +57,9 @@ html, body{
   border-radius: 50%;
   transition: background .15s ease;
 }
-.icon-btn:hover{ background: var(--color-gray-transp); }
+.icon-btn:hover{ 
+  background: var(--color-gray-transp); 
+}
 
 .botao-ajuda{
   flex-shrink: 0;
@@ -104,8 +111,12 @@ html, body{
   gap: 2px;
   max-width: 48%;
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
-.destino-pill{ align-items: flex-end; text-align: right; }
+.destino-pill{ 
+  align-items: flex-end; 
+  text-align: right; 
+}
 .rota-label{
   font-size: 11px;
   font-weight: 600;
@@ -130,13 +141,22 @@ html, body{
   margin: clamp(10px, 3vw, 14px) clamp(10px, 3vw, 16px) 0;
   padding: clamp(10px, 3vw, 14px);
 }
-.stat{ display: flex; align-items: center; gap: 8px; }
+.stat{ 
+  display: flex; 
+  align-items: center; 
+  gap: 8px; 
+}
 .stat-icon{
   color: var(--color-green-cl);
   font-size: clamp(14px, 3vw, 16px);
   flex-shrink: 0;
 }
-.stat-text{ display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.stat-text{ 
+  display: flex; 
+  flex-direction: column; 
+  gap: 1px; 
+  min-width: 0; 
+}
 .stat-label{
   font-size: clamp(10px, 2.5vw, 11.5px);
   color: var(--color-gray);
@@ -174,7 +194,9 @@ h2{
     cursor: pointer;
     transition: border-color .2s ease, background .2s ease;
 }
-.card-item:hover{ border-color: var(--color-gray-transp); }
+.card-item:hover{ 
+  border-color: var(--color-gray-transp); 
+}
 
 .card-item.selecionado{
     border-color: var(--color-green-cl);
@@ -219,7 +241,11 @@ h2{
     color: var(--color-gray);
     flex-shrink: 0;
 }
-.card-item .type-viagem{ display: flex; align-items: center; gap: 4px; }
+.card-item .type-viagem{ 
+    display: flex; 
+    align-items: center; 
+    gap: 4px; 
+}
 .card-item .type-viagem span{
     font-size: clamp(10.5px, 2.6vw, 12px);
     color: var(--color-gray);
@@ -245,7 +271,9 @@ h2{
     font-size: clamp(1rem, 3vw, 1.1rem);
     color: var(--color-gray-transp);
 }
-.card-item.selecionado .icon-1{ color: var(--color-green-cl); }
+.card-item.selecionado .icon-1{ 
+    color: var(--color-green-cl); 
+}
 
 /* Card bloqueado (estudante não verificado tentando confirmar) */
 .card-item.bloqueado{
@@ -263,20 +291,29 @@ h2{
     padding: clamp(10px, 3vw, 13px);
     margin-top: -2px;
 }
-.aviso-verificacao.oculto{ display: none; }
+.aviso-verificacao.oculto{ 
+  display: none; 
+}
 .aviso-verificacao.destaque{
     animation: aviso-piscar 0.5s ease 2;
 }
 @keyframes aviso-piscar{
-    0%, 100%{ box-shadow: none; }
-    50%{ box-shadow: 0 0 0 4px rgba(93,212,40,0.35); }
+    0%, 100%{ 
+      box-shadow: none; 
+    }
+    50%{ 
+      box-shadow: 0 0 0 4px rgba(93,212,40,0.35); 
+    }
 }
 .aviso-verificacao i{
     color: var(--color-green-cl);
     font-size: clamp(18px, 4vw, 22px);
     flex-shrink: 0;
 }
-.aviso-verificacao-texto{ flex: 1; min-width: 0; }
+.aviso-verificacao-texto{ 
+    flex: 1; 
+    min-width: 0; 
+}
 .aviso-verificacao-texto p{
     font-size: clamp(11.5px, 2.8vw, 13px);
     color: var(--color-white);
@@ -300,10 +337,23 @@ h2{
     padding: 10px 16px;
     margin-top: 4px;
 }
-.barra-pagamento .info{ display: flex; align-items: center; gap: 10px; }
-.pagamento-info{ display: flex; flex-direction: column; gap: 2px; }
-.pagamento-info h3{ font-size: 14px; font-weight: 500; }
-.pagamento-info span{ font-size: 12px; color: var(--color-gray); }
+.barra-pagamento .info{ 
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+}
+.pagamento-info{ display: flex; 
+  flex-direction: column; 
+  gap: 2px; 
+}
+.pagamento-info h3{ 
+  font-size: 14px; 
+  font-weight: 500; 
+}
+.pagamento-info span{ 
+  font-size: 12px; 
+  color: var(--color-gray); 
+}
 .b-icon{
     display: flex;
     align-items: center;
@@ -323,7 +373,10 @@ h2{
     border: none;
     cursor: pointer;
 }
-.alterar .seta-pagamento{ font-size: 12px; color: var(--color-green-cl); }
+.alterar .seta-pagamento{ 
+  font-size: 12px; 
+  color: var(--color-green-cl); 
+}
 
 .erro-plano{
   display: block;
@@ -356,24 +409,58 @@ h2{
   color: var(--color-gray) !important;
   font-size: 9px !important;
 }
-.leaflet-control-attribution a{ color: var(--color-gray) !important; }
-.leaflet-control-zoom{ display: none; }
+.leaflet-control-attribution a{ 
+  color: var(--color-gray) !important; 
+}
+.leaflet-control-zoom{ 
+  display: none; 
+}
 
 @media (min-width: 500px) {
-  .container{ max-width: 560px; }
-  .map-wrap{ height: clamp(240px, 40vh, 360px); }
-  h2{ font-size: 17px; }
+  .container{ 
+    max-width: 560px; 
+  }
+  .map-wrap{ 
+    height: clamp(240px, 40vh, 360px); 
+  }
+  h2{ 
+    font-size: 17px; 
+  }
 }
 
 @media (min-width: 768px) {
-  .container{ max-width: 768px; }
-  .map-wrap{ height: clamp(280px, 42vh, 400px); margin: 0 20px; }
-  .topbar{ padding: 20px 22px 14px; }
-  .topbar .title{ font-size: 24px; }
-  h2{ font-size: 18px; padding: 16px 20px 0; }
-  .card-itens{ padding: 12px 16px; gap: 14px; }
-  .card-item{ padding: 16px; }
-  .card-info h3{ font-size: 17px; }
-  .barra-pagamento{ margin: 10px 16px 0; padding: 16px; }
-  .confirma-btn{ font-size: 17.5px; padding: 18px 0; }
+  .container{ 
+    max-width: 768px; 
+  }
+  .map-wrap{ 
+    height: clamp(280px, 42vh, 400px); margin: 0 20px; 
+  }
+  .topbar{ 
+    padding: 20px 22px 14px; 
+  }
+  .topbar .title{ 
+    font-size: 24px; 
+  }
+  h2{ 
+    font-size: 18px; 
+    padding: 16px 20px 0; 
+  }
+  .card-itens{ 
+    padding: 12px 16px; 
+    gap: 14px; 
+  }
+  .card-item{ 
+    padding: 16px; 
+  }
+  .card-info h3{ 
+    font-size: 17px; 
+  }
+  .barra-pagamento{ 
+    margin: 10px 16px 0; 
+    padding: 16px; 
+  }
+  .confirma-btn{ 
+    font-size: 17.5px; 
+    padding: 18px 0; 
+  }
 }

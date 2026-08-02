@@ -240,16 +240,31 @@
 }
 
 @keyframes perfilToastEntrada{
-  from{ opacity: 0; transform: translate(-50%, 10px); }
-  to{ opacity: 1; transform: translate(-50%, 0); }
+  from{ 
+    opacity: 0; 
+    transform: translate(-50%, 10px); 
+  }
+  to{ 
+    opacity: 1; 
+    transform: translate(-50%, 0); 
+  }
 }
 
 @media (min-width: 500px) {
-  .pagina-perfil{ max-width: 560px; }
+  .pagina-perfil{ 
+    max-width: 560px; 
+  }
 }
 
 @media (min-width: 768px) {
-  .pagina-perfil{ max-width: 768px; padding-left: 24px; padding-right: 24px; }
-  .perfil-formulario{ padding: 20px; }
-  .perfil-opcao{ padding: 16px 18px; }
+  .pagina-perfil{ 
+    max-width: 768px; 
+    padding-left: 24px; 
+    padding-right: 24px; 
+  }
+  .perfil-formulario{ 
+    padding: 20px; 
+  }
+  .perfil-opcao{ 
+    padding: 16px 18px; }
 }
