@@ -15,29 +15,13 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
+  margin-top: clamp(28px, 7vw, 40px);
   margin-bottom: clamp(28px, 7vw, 40px);
 }
 
-.auth-logo-icone{
-  width: clamp(56px, 14vw, 72px);
-  height: auto;
-  margin-bottom: 14px;
-}
-
-.auth-logo-pin{
-  width: clamp(64px, 16vw, 84px);
-  height: clamp(64px, 16vw, 84px);
-  border-radius: 50%;
-  background: var(--color-green-select);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
-  box-shadow: 0 0 30px var(--accent-shadow);
-}
-.auth-logo-pin img{
-  width: clamp(50px, 8vw, 38px);
-  height: clamp(50px, 8vw, 38px);
+img{
+  width: clamp(70px, 8vw, 130px);
+  height: clamp(70px, 8vw, 130px);
 }
 
 .auth-logo-texto{
@@ -45,12 +29,20 @@
   margin-bottom: 8px;
   letter-spacing: -0.5px;
 }
-.logo-me{ color: var(--color-white); font-weight: 400; }
-.logo-leva{ color: var(--color-white); font-weight: 800; }
+.logo-me{ 
+  color: var(--color-white); 
+  font-weight: 400; 
+  font-size: clamp(13px, 3.5vw, 20px);
+}
+.logo-leva{ 
+  color: var(--color-white); 
+  font-weight: 800; 
+  font-size: clamp(13px, 3.5vw, 20px);
+}
 
 .auth-slogan{
   color: var(--color-gray);
-  font-size: clamp(13px, 3vw, 15px);
+  font-size: clamp(14px, 3.5vw, 22px);
 }
 .auth-slogan-destaque{
   color: var(--color-green-cl);
@@ -76,7 +68,9 @@
   padding: clamp(12px, 3vw, 14px) clamp(14px, 3.5vw, 16px);
   transition: border-color .15s ease;
 }
-.campo-auth:focus-within{ border-color: var(--color-green-cl); }
+.campo-auth:focus-within{ 
+  border-color: var(--color-green-cl); 
+}
 
 .campo-auth-icone{
   color: var(--color-green-cl);
@@ -146,7 +140,7 @@
 .link-esqueci-senha{
   align-self: flex-end;
   color: var(--color-green-cl);
-  font-size: 12.5px;
+  font-size: clamp(12.5px, 3vw, 20px);
   text-decoration: none;
   margin-top: -4px;
 }
@@ -219,7 +213,7 @@
   margin-top: auto;
   padding-top: clamp(20px, 5vw, 28px);
   text-align: center;
-  font-size: 11px;
+  font-size: clamp(11px, 3vw, 20px);
   color: var(--color-gray);
   line-height: 1.5;
 }
@@ -238,9 +232,13 @@
   flex-direction: column;
   flex: 1;
 }
-.tela-cadastro.ativa{ display: flex; }
+.tela-cadastro.ativa{ 
+  display: flex; 
+}
 
-.cadastro-topo{ margin-bottom: 4px; }
+.cadastro-topo{ 
+  margin-bottom: 4px; 
+}
 .botao-voltar-cadastro{
   background: transparent;
   border: none;
@@ -256,7 +254,9 @@
   margin-left: -8px;
   transition: background .15s ease;
 }
-.botao-voltar-cadastro:hover{ background: var(--color-gray-transp); }
+.botao-voltar-cadastro:hover{ 
+  background: var(--color-gray-transp); 
+}
 
 .cadastro-titulo{
   font-size: clamp(20px, 5vw, 26px);
@@ -269,7 +269,9 @@
   color: var(--color-gray);
   margin-bottom: clamp(20px, 5vw, 26px);
 }
-.texto-centro{ text-align: center; }
+.texto-centro{ 
+  text-align: center; 
+}
 
 .progresso-passos{
   display: flex;
@@ -307,7 +309,9 @@
   height: 2px;
   background: var(--divider);
 }
-.passo-linha.concluida{ background: var(--color-green-cl); }
+.passo-linha.concluida{ 
+  background: var(--color-green-cl); 
+}
 
 .cadastro-rodape-passo{
   text-align: center;
@@ -394,9 +398,14 @@
 }
 
 @media (min-width: 500px) {
-  .pagina-auth{ max-width: 460px; }
+  .pagina-auth{ 
+    max-width: 500px; 
+  }
 }
 
 @media (min-width: 768px) {
-  .pagina-auth{ max-width: 520px; padding-top: 56px; }
+  .pagina-auth{ 
+    max-width: 768px; 
+    padding-top: 56px; 
+  }
 }
